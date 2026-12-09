@@ -546,7 +546,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           id: "redacted",
           code: "PROJECT // 03",
-          name: "絕密檔案 Redacted",
+          name: "Redacted 絕密檔案",
           subtitle: "單人劇本殺互動推理體驗",
           category: "Interactive Narrative · GenAI",
           status: "live",
@@ -567,7 +567,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           developerRoles: ["AI Coding Makers LAB 副主席"],
           url: SITE_LINKS.redactedUrl,
           urlDisplay: "kaisha-csku6w35.manus.space",
-          ctaLabel: "開啟絕密檔案 Redacted",
+          ctaLabel: "開啟 Redacted 絕密檔案",
           accent: "violet",
         },
         {
