@@ -24,6 +24,8 @@ export interface HeritageAward {
   caption: string;
   image: string;
   imageAlt: string;
+  kind?: "trophy" | "award" | "seminar" | "exhibition";
+  imagePosition?: string;
 }
 
 export interface MediaCoverage {
@@ -308,6 +310,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "香港管理專業協會羅桂祥中學 KSLO STEAM Team 憑藉 AI 運動科技實作成果，於香港教育大學健康與體育學系舉辦的 EdUHK STEAMlympics 2024 勇奪中學組別冠軍。",
           image: "/images/steamlympics-2024.webp",
           imageAlt: "KSLO STEAM Team 奪得 EdUHK STEAMlympics 2024 中學組別冠軍合照",
+          kind: "trophy",
         },
         {
           year: "2024",
@@ -317,6 +320,48 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "團隊攜原創「ARTEMIS AI Archery Pose Tracker」出展大灣區國際創客峰會（Maker Faire Shenzhen 2024），憑專業互動展示獲頒最佳展商殊榮。",
           image: "/images/maker-faire-sz-2024.webp",
           imageAlt: "羅桂祥中學團隊於 Maker Faire Shenzhen 2024 展位合照",
+          kind: "award",
+        },
+        {
+          year: "2024",
+          badge: "國際參展 · EXHIBITOR",
+          title: "Maker Faire Taipei 2024",
+          caption:
+            "團隊遠赴台北參加 Maker Faire Taipei 2024（展位 B06），向各地創客與公眾展示本校 ARTEMIS 射箭姿態分析系統，交流跨地創科實作經驗。",
+          image: "/images/maker-faire-taipei-2024.webp",
+          imageAlt: "羅桂祥中學師生團隊於 Maker Faire Taipei 2024 展位合照",
+          kind: "exhibition",
+        },
+        {
+          year: "2025",
+          badge: "專題講座 · SEMINAR",
+          title: "學與教博覽 2025 —「ARTEMIS：人工智能射箭姿勢檢測系統」專題講座",
+          caption:
+            "師生團隊獲邀登上 Learning & Teaching Expo 2025 講台發表專題講座，向學界分享人工智能結合射箭校隊訓練的開發與教學實踐。",
+          image: "/images/lte-2025-seminar.webp",
+          imageAlt: "師生團隊於學與教博覽 2025 發表 ARTEMIS 專題講座合照",
+          kind: "seminar",
+        },
+        {
+          year: "2025",
+          badge: "STEAM 參展 · CoE",
+          title: "學與教博覽 2025 — 數字教育卓越中心：STEAM 項目參展",
+          caption:
+            "代表本校於教育局資訊科技教育卓越中心計劃（CoE）展區展出 ARTEMIS 系統，向到場教育界人士與公眾即場示範 AI 姿態偵測。",
+          image: "/images/lte-2025-coe-booth.webp",
+          imageAlt: "羅桂祥中學於學與教博覽 2025 數字教育卓越中心展區參展合照",
+          kind: "exhibition",
+          imagePosition: "object-[center_42%]",
+        },
+        {
+          year: "2026",
+          badge: "STEAM 參展 · JC GoAI",
+          title: "學與教博覽 2026 — JC GoAI：STEAM 項目參展",
+          caption:
+            "於 Learning & Teaching Expo 2026 賽馬會人工智能教育（JC GoAI）展區展出學生 AI 創科成果，以互動體驗呈現校園人工智能應用。",
+          image: "/images/lte-2026-jc-goai.webp",
+          imageAlt: "學生團隊於學與教博覽 2026 JC GoAI 展區參展合照",
+          kind: "exhibition",
         },
       ],
       mediaTitle: "媒體訪問與報導",
@@ -701,6 +746,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "HKMA K. S. Lo College's KSLO STEAM Team won First Place in the Secondary Division at EdUHK STEAMlympics 2024, organized by the Department of Health and Physical Education.",
           image: "/images/steamlympics-2024.webp",
           imageAlt: "KSLO STEAM Team winning Champion at EdUHK STEAMlympics 2024",
+          kind: "trophy",
         },
         {
           year: "2024",
@@ -710,6 +756,48 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "Showcasing our student-built ARTEMIS AI Archery Pose Tracker at Maker Faire Shenzhen 2024, the team received the Best Exhibitor award for hands-on innovation.",
           image: "/images/maker-faire-sz-2024.webp",
           imageAlt: "HKMA K. S. Lo College booth at Maker Faire Shenzhen 2024",
+          kind: "award",
+        },
+        {
+          year: "2024",
+          badge: "EXHIBITOR",
+          title: "Maker Faire Taipei 2024",
+          caption:
+            "Exhibited our ARTEMIS archery pose tracking project at Maker Faire Taipei 2024 (Booth B06), engaging makers and visitors across regions.",
+          image: "/images/maker-faire-taipei-2024.webp",
+          imageAlt: "HKMA K. S. Lo College team at Maker Faire Taipei 2024",
+          kind: "exhibition",
+        },
+        {
+          year: "2025",
+          badge: "KEYNOTE SEMINAR",
+          title: "Learning & Teaching Expo 2025 — ARTEMIS AI Archery Pose System Seminar",
+          caption:
+            "Invited to deliver a featured seminar at Learning & Teaching Expo 2025, sharing how teachers and students built ARTEMIS to empower archery training.",
+          image: "/images/lte-2025-seminar.webp",
+          imageAlt: "Teachers and students delivering the ARTEMIS seminar at Learning & Teaching Expo 2025",
+          kind: "seminar",
+        },
+        {
+          year: "2025",
+          badge: "STEAM EXHIBITION · CoE",
+          title: "Learning & Teaching Expo 2025 — Digital Education CoE STEAM Showcase",
+          caption:
+            "Exhibited ARTEMIS at the EDB Centre of Excellence (CoE) pavilion, giving live hands-on AI pose detection demos to educators and visitors.",
+          image: "/images/lte-2025-coe-booth.webp",
+          imageAlt: "HKMA K. S. Lo College booth at Learning & Teaching Expo 2025 CoE Pavilion",
+          kind: "exhibition",
+          imagePosition: "object-[center_42%]",
+        },
+        {
+          year: "2026",
+          badge: "STEAM EXHIBITION · JC GoAI",
+          title: "Learning & Teaching Expo 2026 — JC GoAI STEAM Showcase",
+          caption:
+            "Featured at the Jockey Club AI Education (JC GoAI) zone during Learning & Teaching Expo 2026, showcasing student-built AI sports-tech applications.",
+          image: "/images/lte-2026-jc-goai.webp",
+          imageAlt: "Students showcasing at Learning & Teaching Expo 2026 JC GoAI Pavilion",
+          kind: "exhibition",
         },
       ],
       mediaTitle: "Press & Media Coverage",
