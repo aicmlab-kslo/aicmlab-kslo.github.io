@@ -441,11 +441,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
           highlights: [
             "即時鏡頭回看與本機錄影",
             "有效箭數自動記錄",
-            "三組關節角度範圍即時檢核",
+            "提供 16 個關節角度可選，最多支援 12 組關節角度範圍即時檢核",
           ],
           stats: [
-            { value: "3 關節", label: "同步角度範圍檢核" },
-            { value: "即時", label: "鏡頭回看與判定" },
+            { value: "最多 12 組", label: "同步關節角度範圍即時檢核" },
+            { value: "16 關節角度", label: "自由選配 · 即時鏡頭回看判定" },
           ],
           developerName: "王芊茹 Cherry Wang",
           developerRoles: [
@@ -839,11 +839,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
           highlights: [
             "Real-time camera replay & local recording",
             "Automated effective arrow count logging",
-            "3-joint angle range verification",
+            "16 selectable joint angles, with up to 12 simultaneous real-time range checks",
           ],
           stats: [
-            { value: "3 Joints", label: "Live angle verification" },
-            { value: "Real-Time", label: "Camera replay & logging" },
+            { value: "Up to 12", label: "Live joint-angle range checks" },
+            { value: "16 Angles", label: "Selectable joints & instant replay" },
           ],
           developerName: "Cherry Wang (王芊茹)",
           developerRoles: [
