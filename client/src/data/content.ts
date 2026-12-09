@@ -378,14 +378,14 @@ export const CONTENT: Record<Lang, SiteContent> = {
           cta: "閱讀報導",
         },
         {
-          outlet: "YouTube 專訪影片",
-          date: "Video Feature",
+          outlet: "香港電台電視 RTHK TV",
+          date: "節目節錄",
           type: "video",
-          title: "媒體專訪影片：師生創科實戰分享",
+          title: "《凝聚香港》第 832 集專訪節錄",
           summary:
-            "透過影像記錄回顧前身學會師生將 AI 與運動訓練結合的開發歷程與現場展示。",
+            "香港電台電視節目《凝聚香港》第 832 集電視專訪節錄，呈現前身學會師生將 AI 結合射箭訓練的開發歷程與實戰展示。",
           url: "https://www.youtube.com/watch?v=GINjaLexxec",
-          cta: "觀看影片",
+          cta: "觀看節目節錄",
         },
         {
           outlet: "文匯報 Wen Wei Po",
@@ -815,14 +815,14 @@ export const CONTENT: Record<Lang, SiteContent> = {
           cta: "Read Feature",
         },
         {
-          outlet: "YouTube Interview",
-          date: "Video Feature",
+          outlet: "RTHK TV (香港電台電視)",
+          date: "TV Excerpt",
           type: "video",
-          title: "Media Video Interview: Student AI & Sports Tech Journey",
+          title: "Hong Kong United (凝聚香港) Ep. 832 — Interview Excerpt",
           summary:
-            "Video interview capturing our predecessor club's hands-on journey bringing AI pose analysis to real archery practice.",
+            "Television interview excerpt from RTHK TV's 'Hong Kong United' (Ep. 832), highlighting our predecessor club's hands-on journey bringing AI pose analysis to archery practice.",
           url: "https://www.youtube.com/watch?v=GINjaLexxec",
-          cta: "Watch Video",
+          cta: "Watch Excerpt",
         },
         {
           outlet: "Wen Wei Po (文匯報)",
