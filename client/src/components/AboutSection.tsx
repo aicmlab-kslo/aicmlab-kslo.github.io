@@ -132,8 +132,8 @@ export function AboutSection({ t }: AboutSectionProps) {
                 {t.heritageText}
               </p>
               <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-slate-800">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                  <div className="min-w-0">
                     <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       {t.schoolLabel}
                     </div>
@@ -141,17 +141,17 @@ export function AboutSection({ t }: AboutSectionProps) {
                       href={SITE_LINKS.schoolUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[#0B1220] transition-colors hover:text-blue-700 dark:text-white dark:hover:text-cyan-300"
+                      className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[#0B1220] transition-colors hover:text-blue-700 dark:text-white dark:hover:text-cyan-300 sm:whitespace-nowrap"
                     >
                       <span>{t.schoolValue}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                     </a>
                   </div>
-                  <div>
+                  <div className="shrink-0 sm:text-right">
                     <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       {t.advisorLabel}
                     </div>
-                    <div className="mt-1 text-sm font-semibold text-[#0B1220] dark:text-white">
+                    <div className="mt-1 text-sm font-semibold text-[#0B1220] dark:text-white sm:whitespace-nowrap">
                       {t.advisorValue}
                     </div>
                   </div>

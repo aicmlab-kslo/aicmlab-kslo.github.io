@@ -770,7 +770,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       heritageText:
         "Founded in 2026 at HKMA K. S. Lo College as the successor to the Artemis Sports Tech Club, AICMLAB channels hands-on engineering heritage into generative AI co-development so students focus on real problems and shipping polished products.",
       schoolLabel: "Host Institution",
-      schoolValue: "HKMA K. S. Lo College (香港管理專業協會羅桂祥中學)",
+      schoolValue: "HKMA K. S. Lo College",
       advisorLabel: "Teacher-in-Charge",
       advisorValue: "Edith Lee (Lee Yik Tung)",
       pillarsTitle: "Startup Operating Cadence",
