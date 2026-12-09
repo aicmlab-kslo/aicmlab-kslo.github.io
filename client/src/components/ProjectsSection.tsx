@@ -83,16 +83,17 @@ function ProjectIcon({ id }: { id: string }) {
 export function ProjectsSection({ t }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<ProjectFilter>("all");
 
-  const liveCount = t.items.filter((p) => p.status === "live").length;
-  const buildingCount = t.items.filter((p) => p.status === "building").length;
+  const items = t?.items ?? [];
+  const liveCount = items.filter((p) => p.status === "live").length;
+  const buildingCount = items.filter((p) => p.status === "building").length;
 
-  const filteredItems = t.items.filter((item) => {
+  const filteredItems = items.filter((item) => {
     if (filter === "all") return true;
     return item.status === filter;
   });
 
   const filters: { id: ProjectFilter; label: string; count: number }[] = [
-    { id: "all", label: t.filterAll, count: t.items.length },
+    { id: "all", label: t.filterAll, count: items.length },
     { id: "live", label: t.filterLive, count: liveCount },
     { id: "building", label: t.filterBuilding, count: buildingCount },
   ];

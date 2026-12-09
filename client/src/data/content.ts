@@ -17,6 +17,25 @@ export interface MilestoneItem {
   statusLabel: string;
 }
 
+export interface HeritageAward {
+  year: string;
+  badge: string;
+  title: string;
+  caption: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface MediaCoverage {
+  outlet: string;
+  date: string;
+  type: "article" | "video";
+  title: string;
+  summary: string;
+  url: string;
+  cta: string;
+}
+
 export interface PhilosophyPillar {
   index: string;
   title: string;
@@ -90,6 +109,13 @@ export interface SiteContent {
     pillars: OperatingPillar[];
     milestonesTitle: string;
     milestones: MilestoneItem[];
+    heritageAwardsEyebrow: string;
+    heritageAwardsTitle: string;
+    heritageAwardsSubtitle: string;
+    heritageAwards: HeritageAward[];
+    mediaTitle: string;
+    mediaSubtitle: string;
+    mediaCoverage: MediaCoverage[];
   };
   philosophy: {
     eyebrow: string;
@@ -262,6 +288,64 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "集結新一輪「一人一成品」成員項目，準備走出校園參與大型國際創客盛會。",
           status: "upcoming",
           statusLabel: "籌備中",
+        },
+      ],
+      heritageAwardsEyebrow: "HERITAGE // ARTEMIS SPORTS TECH CLUB",
+      heritageAwardsTitle: "前身學會榮譽與實戰紀錄",
+      heritageAwardsSubtitle:
+        "在 2026 年轉型為 AICMLAB 之前，前身團隊（Artemis 運動科技學會）已於學界與大灣區創客舞台屢獲肯定，為今天的初創文化奠下實作根基。",
+      heritageAwards: [
+        {
+          year: "2024",
+          badge: "冠軍 · CHAMPION",
+          title: "EdUHK STEAMlympics 2024 中學組別 — 冠軍",
+          caption:
+            "香港管理專業協會羅桂祥中學 KSLO STEAM Team 憑藉 AI 運動科技實作成果，於香港教育大學健康與體育學系舉辦的 EdUHK STEAMlympics 2024 勇奪中學組別冠軍。",
+          image: "/images/steamlympics-2024.webp",
+          imageAlt: "KSLO STEAM Team 奪得 EdUHK STEAMlympics 2024 中學組別冠軍合照",
+        },
+        {
+          year: "2024",
+          badge: "最佳展商 · BEST EXHIBITOR",
+          title: "Maker Faire Shenzhen 2024 最佳展商",
+          caption:
+            "團隊攜原創「ARTEMIS AI Archery Pose Tracker」出展大灣區國際創客峰會（Maker Faire Shenzhen 2024），憑專業互動展示獲頒最佳展商殊榮。",
+          image: "/images/maker-faire-sz-2024.webp",
+          imageAlt: "羅桂祥中學團隊於 Maker Faire Shenzhen 2024 展位合照",
+        },
+      ],
+      mediaTitle: "媒體訪問與報導",
+      mediaSubtitle: "官方與主流媒體對本校運動科技及「AI + X」數字教育成果的專題報導",
+      mediaCoverage: [
+        {
+          outlet: "香港政府新聞網 news.gov.hk",
+          date: "2025.08.03",
+          type: "article",
+          title: "數字教育 驅動創新",
+          summary:
+            "專題訪問羅桂祥中學師生團隊，介紹學生開發的人工智能射箭姿勢檢測系統 ARTEMIS 如何結合校隊訓練與數字教育實踐。",
+          url: "https://www.news.gov.hk/chi/2025/08/20250801/20250801_172525_531.html",
+          cta: "閱讀報導",
+        },
+        {
+          outlet: "YouTube 專訪影片",
+          date: "Video Feature",
+          type: "video",
+          title: "媒體專訪影片：師生創科實戰分享",
+          summary:
+            "透過影像記錄回顧前身學會師生將 AI 與運動訓練結合的開發歷程與現場展示。",
+          url: "https://www.youtube.com/watch?v=GINjaLexxec",
+          cta: "觀看影片",
+        },
+        {
+          outlet: "文匯報 Wen Wei Po",
+          date: "2026.01.28",
+          type: "article",
+          title: "【數教新知】「AI + X」發揮科技力量 賦能體育美術教學",
+          summary:
+            "深入介紹本校「AI + X」跨學科教學模式，重點報導箭藝隊與運動科技學會合作的 ARTEMIS 姿態分析項目。",
+          url: "https://www.wenweipo.com/a/202601/28/AP69791e83e4b04d7d56d092b8.html",
+          cta: "閱讀報導",
         },
       ],
     },
@@ -592,6 +676,65 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "Preparing our 2026 cohort of student products to take our creations beyond campus onto an international maker stage.",
           status: "upcoming",
           statusLabel: "Preparing",
+        },
+      ],
+      heritageAwardsEyebrow: "HERITAGE // ARTEMIS SPORTS TECH CLUB",
+      heritageAwardsTitle: "Predecessor Club Honors & Track Record",
+      heritageAwardsSubtitle:
+        "Before evolving into AICMLAB in 2026, our founding team (Artemis Sports Tech Club) earned recognition across Hong Kong inter-school competitions and Greater Bay Area maker showcases.",
+      heritageAwards: [
+        {
+          year: "2024",
+          badge: "CHAMPION",
+          title: "EdUHK STEAMlympics 2024 — Secondary Division Champion",
+          caption:
+            "HKMA K. S. Lo College's KSLO STEAM Team won First Place in the Secondary Division at EdUHK STEAMlympics 2024, organized by the Department of Health and Physical Education.",
+          image: "/images/steamlympics-2024.webp",
+          imageAlt: "KSLO STEAM Team winning Champion at EdUHK STEAMlympics 2024",
+        },
+        {
+          year: "2024",
+          badge: "BEST EXHIBITOR",
+          title: "Maker Faire Shenzhen 2024 — Best Exhibitor",
+          caption:
+            "Showcasing our student-built ARTEMIS AI Archery Pose Tracker at Maker Faire Shenzhen 2024, the team received the Best Exhibitor award for hands-on innovation.",
+          image: "/images/maker-faire-sz-2024.webp",
+          imageAlt: "HKMA K. S. Lo College booth at Maker Faire Shenzhen 2024",
+        },
+      ],
+      mediaTitle: "Press & Media Coverage",
+      mediaSubtitle:
+        "Government and mainstream media features highlighting our AI sports-tech and cross-disciplinary digital education work",
+      mediaCoverage: [
+        {
+          outlet: "news.gov.hk (HKSAR Gov)",
+          date: "2025.08.03",
+          type: "article",
+          title: "Digital Education Driving Innovation (數字教育 驅動創新)",
+          summary:
+            "Official HKSAR government feature profiling how HKMA K. S. Lo College students and teachers built the ARTEMIS AI archery pose detection system.",
+          url: "https://www.news.gov.hk/chi/2025/08/20250801/20250801_172525_531.html",
+          cta: "Read Feature",
+        },
+        {
+          outlet: "YouTube Interview",
+          date: "Video Feature",
+          type: "video",
+          title: "Media Video Interview: Student AI & Sports Tech Journey",
+          summary:
+            "Video interview capturing our predecessor club's hands-on journey bringing AI pose analysis to real archery practice.",
+          url: "https://www.youtube.com/watch?v=GINjaLexxec",
+          cta: "Watch Video",
+        },
+        {
+          outlet: "Wen Wei Po (文匯報)",
+          date: "2026.01.28",
+          type: "article",
+          title: "“AI + X”: Empowering Sports & Arts Education Through Technology",
+          summary:
+            "In-depth education column spotlighting the school's cross-disciplinary 'AI + X' model and the ARTEMIS archery analysis project.",
+          url: "https://www.wenweipo.com/a/202601/28/AP69791e83e4b04d7d56d092b8.html",
+          cta: "Read Article",
         },
       ],
     },

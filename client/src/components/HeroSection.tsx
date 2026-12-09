@@ -10,7 +10,7 @@ interface HeroSectionProps {
 
 export function HeroSection({
   t,
-  liveProjects,
+  liveProjects = [],
   onSelectTab,
 }: HeroSectionProps) {
   return (
