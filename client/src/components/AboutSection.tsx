@@ -371,13 +371,7 @@ export function AboutSection({ t }: AboutSectionProps) {
                     return (
                       <div className="space-y-5">
                         {leaders.length > 0 && (
-                          <div
-                            className={`grid gap-3 ${
-                              leaders.length === 2
-                                ? "sm:grid-cols-2"
-                                : "sm:grid-cols-3"
-                            }`}
-                          >
+                          <div className="grid gap-3 sm:grid-cols-3">
                             {leaders.map((m) => (
                               <div
                                 key={`${m.className}-${m.name}`}
