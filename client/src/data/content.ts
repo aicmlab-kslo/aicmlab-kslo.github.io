@@ -259,7 +259,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       schoolLabel: "所屬學校",
       schoolValue: "香港管理專業協會羅桂祥中學（HKMA K. S. Lo College）",
       advisorLabel: "負責老師",
-      advisorValue: "李奕潼 Edith Lee（Lee Yik Tung）",
+      advisorValue: "李奕潼",
       pillarsTitle: "初創運作機制",
       pillars: [
         {
@@ -772,7 +772,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       schoolLabel: "Host Institution",
       schoolValue: "HKMA K. S. Lo College (香港管理專業協會羅桂祥中學)",
       advisorLabel: "Teacher-in-Charge",
-      advisorValue: "Edith Lee (Lee Yik Tung · 李奕潼)",
+      advisorValue: "Edith Lee (Lee Yik Tung)",
       pillarsTitle: "Startup Operating Cadence",
       pillars: [
         {
