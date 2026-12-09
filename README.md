@@ -7,16 +7,7 @@ Official website for **AI Coding Makers Lab (AI 編程創科學會 / AICMLAB)** 
 - **Email:** aicmlab@apps.hkmakslo.edu.hk
 - **Instagram:** [@KSLO_AICMLAB](https://www.instagram.com/kslo_aicmlab/)
 
-## Updating Projects & Content
+## Repository Branches
 
-All bilingual (`zh` / `en`) copy, milestones, and project entries live in [`client/src/data/content.ts`](client/src/data/content.ts).
-
-## Local Development & Build
-
-```bash
-pnpm install
-pnpm dev:static
-pnpm build:static
-```
-
-The production static build outputs to `dist/public` and is published via the `gh-pages` branch on GitHub Pages.
+- `main`: Built production static site served directly by GitHub Pages at https://aicmlab-kslo.github.io/.
+- `source`: Full React + TypeScript + Tailwind CSS source code (edit bilingual content in `client/src/data/content.ts`).
