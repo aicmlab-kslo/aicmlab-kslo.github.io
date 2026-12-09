@@ -1,4 +1,5 @@
 export type Lang = "zh" | "en";
+export type TabId = "home" | "about" | "philosophy" | "projects";
 
 export interface OperatingPillar {
   index: string;
@@ -28,50 +29,34 @@ export interface LifecycleStage {
   shortDesc: string;
 }
 
-export interface LiveProject {
+export interface ProjectItem {
   id: string;
   code: string;
   name: string;
   subtitle: string;
   category: string;
+  status: "live" | "building";
   statusLabel: string;
+  tagline: string;
   summary: string;
-  quote: string;
-  features: string[];
+  highlights: string[];
+  stats?: { value: string; label: string }[];
   developerName: string;
   developerRoles: string[];
-  url: string;
-  urlDisplay: string;
+  url?: string;
+  urlDisplay?: string;
   ctaLabel: string;
-  preview: {
-    headerLabel: string;
-    liveTag: string;
-    metricLabel: string;
-    metricUnit: string;
-    jointsLabel: string;
-    jointsStatus: string;
-    joints: { name: string; angle: string; ok: boolean }[];
-    ruleCaption: string;
-  };
-}
-
-export interface UpcomingSlot {
-  code: string;
-  batch: string;
-  title: string;
-  description: string;
-  statusLabel: string;
-  target: string;
+  accent: "blue" | "teal" | "violet" | "rose";
 }
 
 export interface SiteContent {
   nav: {
+    home: string;
     about: string;
     philosophy: string;
     projects: string;
     contact: string;
     schoolShort: string;
-    launchProjects: string;
   };
   hero: {
     badge: string;
@@ -88,6 +73,10 @@ export interface SiteContent {
       label: string;
       sub: string;
     }[];
+    featuredTitle: string;
+    featuredSubtitle: string;
+    viewAllProjects: string;
+    launchShort: string;
   };
   about: {
     eyebrow: string;
@@ -118,14 +107,17 @@ export interface SiteContent {
     eyebrow: string;
     heading: string;
     subheading: string;
-    liveCountLabel: string;
-    flagshipBadge: string;
+    summaryPill: string;
+    filterAll: string;
+    filterLive: string;
+    filterBuilding: string;
     developerLabel: string;
-    featuresLabel: string;
-    liveProjects: LiveProject[];
-    pipelineTitle: string;
-    pipelineSubtitle: string;
-    upcomingSlots: UpcomingSlot[];
+    highlightsLabel: string;
+    buildingNotice: string;
+    items: ProjectItem[];
+    reservedTitle: string;
+    reservedDescription: string;
+    reservedBadge: string;
     inquireText: string;
     inquireCta: string;
   };
@@ -146,6 +138,8 @@ export interface SiteContent {
 
 export const SITE_LINKS = {
   realhitUrl: "https://aicmlab-kslo.github.io/artemis-realhit/",
+  phyverseUrl: "https://phyverse-gvdvrhan.manus.space/",
+  redactedUrl: "https://kaisha-csku6w35.manus.space",
   email: "aicmlab@apps.hkmakslo.edu.hk",
   instagramHandle: "@KSLO_AICMLAB",
   instagramUrl: "https://www.instagram.com/kslo_aicmlab/",
@@ -155,12 +149,12 @@ export const SITE_LINKS = {
 export const CONTENT: Record<Lang, SiteContent> = {
   zh: {
     nav: {
+      home: "首頁",
       about: "學會介紹",
       philosophy: "學會理念",
-      projects: "進行中項目",
+      projects: "項目展示",
       contact: "聯絡我們",
       schoolShort: "HKMA K. S. Lo College",
-      launchProjects: "查看項目",
     },
     hero: {
       badge: "香港管理專業協會羅桂祥中學 · 2026 成立",
@@ -171,8 +165,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
       sloganLine2Accent: "Product.",
       intro:
         "以生成式 AI 為核心協同工具降低編程的技術門檻，致力於引導學生由科技「用家」身份變為「創造者」，為學會成員提供貼近真實世界的初創企業沉浸式體驗。",
-      ctaPrimary: "探索進行中項目",
-      ctaSecondary: "了解初創運作模式",
+      ctaPrimary: "瀏覽全部 4 個項目",
+      ctaSecondary: "了解學會運作",
       metrics: [
         {
           value: "2026",
@@ -185,16 +179,20 @@ export const CONTENT: Record<Lang, SiteContent> = {
           sub: "每學年每位成員至少交付一項產品",
         },
         {
-          value: "Info Day '26",
-          label: "AI 協同程式發布會",
-          sub: "GenAI Makers 產品展示圓滿完成",
+          value: "3 Live · 1 Dev",
+          label: "首屆核心產品矩陣",
+          sub: "3 項已正式上線 · 1 項開發打磨中",
         },
         {
           value: "Shenzhen '26",
           label: "下一站國際舞台",
-          sub: "正籌備參與 Maker Faire Shenzhen 2026",
+          sub: "籌備參與 Maker Faire Shenzhen 2026",
         },
       ],
+      featuredTitle: "已上線系統速覽",
+      featuredSubtitle: "點擊卡片即可直接進入學會成員打造的線上應用",
+      viewAllProjects: "查看全部項目（含開發中）",
+      launchShort: "開啟應用",
     },
     about: {
       eyebrow: "01 / ABOUT AICMLAB",
@@ -260,7 +258,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           period: "2026 籌備中",
           title: "Maker Faire Shenzhen 2026",
-          detail: "集結新一輪「一人一成品」成員項目，準備走出校園參與大型國際創客盛會。",
+          detail:
+            "集結新一輪「一人一成品」成員項目，準備走出校園參與大型國際創客盛會。",
           status: "upcoming",
           statusLabel: "籌備中",
         },
@@ -332,27 +331,38 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     projects: {
-      eyebrow: "03 / ACTIVE PROJECTS",
-      heading: "進行中的項目與已上線成品",
+      eyebrow: "03 / PROJECTS",
+      heading: "學會產品與進行中項目",
       subheading:
-        "點擊項目即可直接進入線上應用體驗。其餘 2026 年度「一人一成品」成員項目正陸續打磨中，即將開放。",
-      liveCountLabel: "1 個已上線 · 2026 梯隊開發中",
-      flagshipBadge: "重點上線項目 · FLAGSHIP LIVE",
+        "涵蓋運動科技、物理教育、互動敘事與親子溝通四大領域。已上線系統可直接點擊體驗，開發中項目將隨迭代進度持續更新。",
+      summaryPill: "3 個已上線 · 1 個開發中",
+      filterAll: "全部項目",
+      filterLive: "已上線",
+      filterBuilding: "開發中",
       developerLabel: "項目負責人 / 開發者",
-      featuresLabel: "核心功能",
-      liveProjects: [
+      highlightsLabel: "核心亮點",
+      buildingNotice: "目前仍在開發打磨中，完成測試後將開放線上體驗連結。",
+      items: [
         {
           id: "artemis-realhit",
           code: "PROJECT // 01",
           name: "Artemis: RealHit 有效練習記錄",
           subtitle: "射箭動作即時視覺回饋與有效箭數記錄工具",
           category: "Sports Tech · AI Vision",
+          status: "live",
           statusLabel: "已上線 · LIVE",
+          tagline: "「致力令每一支箭都算數，令每一位運動員的努力，都不白費。」",
           summary:
             "射箭的實際動作與體感並不一致，練習多不等於練對了動作。透過即時鏡頭回看與關節範圍檢核，協助運動員即時確認動作達標並記錄每一支有效練習箭。",
-          quote:
-            "「RealHit 致力令每一支箭都算數，令每一位運動員的努力，都不白費。」",
-          features: ["即時鏡頭回看", "有效箭數記錄", "關節角度範圍檢核"],
+          highlights: [
+            "即時鏡頭回看與本機錄影",
+            "有效箭數自動記錄",
+            "三組關節角度範圍即時檢核",
+          ],
+          stats: [
+            { value: "3 關節", label: "同步角度範圍檢核" },
+            { value: "即時", label: "鏡頭回看與判定" },
+          ],
           developerName: "王芊茹 Cherry Wang",
           developerRoles: [
             "AI Coding Makers LAB 主席",
@@ -361,55 +371,92 @@ export const CONTENT: Record<Lang, SiteContent> = {
           ],
           url: SITE_LINKS.realhitUrl,
           urlDisplay: "aicmlab-kslo.github.io/artemis-realhit",
-          ctaLabel: "點擊進入 RealHit 線上應用",
-          preview: {
-            headerLabel: "RealHit · 即時練習模式",
-            liveTag: "LIVE WEB APP",
-            metricLabel: "有效箭數記錄",
-            metricUnit: "支有效箭",
-            jointsLabel: "關節範圍監測（3 個關節）",
-            jointsStatus: "全部達標 · 計為有效箭",
-            joints: [
-              { name: "前手肩關節", angle: "92°", ok: true },
-              { name: "拉弦肘關節", angle: "168°", ok: true },
-              { name: "軀幹穩定軸", angle: "176°", ok: true },
-            ],
-            ruleCaption: "所有設定關節均符合範圍，才計為有效箭。",
-          },
+          ctaLabel: "開啟 RealHit 線上應用",
+          accent: "blue",
         },
-      ],
-      pipelineTitle: "籌備中的 2026 成員項目",
-      pipelineSubtitle:
-        "在「一人一成品」制度下，學會成員正進行構思評審與導師一對一開發跟進，成品完成測試後將陸續於此區上架。",
-      upcomingSlots: [
         {
+          id: "phyverse",
           code: "PROJECT // 02",
-          batch: "Cohort 2026",
-          title: "校園與生活痛點解難項目",
-          description:
-            "由學會成員主導開發，針對日常學習與校園場景的真實需要進行原型迭代與實測。",
-          statusLabel: "開發跟進中",
-          target: "目標展示：Maker Faire Shenzhen 2026",
+          name: "PhyVerse",
+          subtitle: "HKDSE 物理 3D 互動學習平台",
+          category: "EdTech · 3D Simulation",
+          status: "live",
+          statusLabel: "已上線 · LIVE",
+          tagline: "「盡在指尖，超越課本。」",
+          summary:
+            "針對微觀物理難以想像與實體實驗室器材受限的痛點，在瀏覽器重現即時 3D 物理實驗與動態題庫，免安裝免註冊即可無限次更改變數、動手驗證原理。",
+          highlights: [
+            "15 個 3D 互動實驗（涵蓋力學、熱學、波與光、電學、氣體）",
+            "31 個 HKDSE 動態出題與逐步驟即時批改（答錯兩次自動標記弱點）",
+            "純本地手寫算式 OCR 辨識，私隱零上傳",
+          ],
+          stats: [
+            { value: "15", label: "3D 互動實驗" },
+            { value: "31", label: "DSE 動態題型模板" },
+          ],
+          developerName: "譚焯桸 Angus Tam",
+          developerRoles: [
+            "AI Coding Makers LAB 副主席",
+            "選修物理及 ICT",
+          ],
+          url: SITE_LINKS.phyverseUrl,
+          urlDisplay: "phyverse-gvdvrhan.manus.space",
+          ctaLabel: "開啟 PhyVerse 平台",
+          accent: "teal",
         },
         {
+          id: "redacted",
           code: "PROJECT // 03",
-          batch: "Cohort 2026",
-          title: "人文關懷與社會議題應用",
-          description:
-            "結合生成式 AI 能力回應社區實際需要，現正進行產品方針確認與核心功能建置。",
-          statusLabel: "原型測試中",
-          target: "目標展示：Maker Faire Shenzhen 2026",
+          name: "絕密檔案 Redacted",
+          subtitle: "單人劇本殺互動推理體驗",
+          category: "Interactive Narrative · GenAI",
+          status: "live",
+          statusLabel: "已上線 · LIVE",
+          tagline: "「一鍵點擊，揭開專屬真相。」",
+          summary:
+            "解決傳統劇本殺劇本稀缺、約不到人與沒有主持人的門檻。免費、免註冊、免安裝，開一個網址即可自訂 4–10 人角色規模與 5 分鐘至 4 小時時長展開專屬推理。",
+          highlights: [
+            "一鍵生成專屬劇本（4–10 人規模 · 5 分鐘至 4 小時）",
+            "案發現場蒐證、出示線索質問角色與關鍵抉擇",
+            "四重推理結局（鐵證、推論、誤判、沉默）",
+          ],
+          stats: [
+            { value: "4–10 人", label: "彈性角色劇本規模" },
+            { value: "4 結局", label: "視證據與推理分支" },
+          ],
+          developerName: "謝凱晴 Sofia Tse",
+          developerRoles: ["AI Coding Makers LAB 副主席"],
+          url: SITE_LINKS.redactedUrl,
+          urlDisplay: "kaisha-csku6w35.manus.space",
+          ctaLabel: "開啟絕密檔案 Redacted",
+          accent: "violet",
         },
         {
-          code: "PROJECT // NEXT",
-          batch: "One Member, One Product",
-          title: "更多成員成品即將發布",
-          description:
-            "此展示位已為本學年其餘成員作品預留。每項成品通過測試與發布審核後，將附線上連結公開展示。",
-          statusLabel: "預留展示位",
-          target: "持續更新 · 敬請期待",
+          id: "famnook",
+          code: "PROJECT // 04",
+          name: "FamNook 親子溝通小幫手",
+          subtitle: "把說不出口的情緒，變成看得見的訊號",
+          category: "Family & Wellbeing",
+          status: "building",
+          statusLabel: "開發中 · IN PROGRESS",
+          tagline: "「看懂對方的世界，用對的方式擁抱。」",
+          summary:
+            "針對親子間不懂表達需求而產生的溝通落差，以輕鬆日常互動取代嚴肅說教，把說不出口的情緒變成看得見的訊號，陪伴家人學會理解、傾聽與表達愛。",
+          highlights: [
+            "看得見的心情天氣氣泡（透過虛擬角色無聲傳遞今日需求）",
+            "雙方作答才解鎖的「破冰盲盒」（隨機問題＋自由發問）",
+            "雙方互相派發並拍照留念的親子任務系統",
+          ],
+          developerName: "梁樂晴 Leung Lok Ching",
+          developerRoles: ["AI Coding Makers LAB 成員"],
+          ctaLabel: "開發打磨中 · 即將上線",
+          accent: "rose",
         },
       ],
+      reservedTitle: "更多 2026「一人一成品」項目持續孵化中",
+      reservedDescription:
+        "學會成員正透過產品構思評審與導師一對一進度跟進推進新作品，並為 Maker Faire Shenzhen 2026 做準備。新成品通過測試後將陸續上架於此。",
+      reservedBadge: "COHORT 2026 · PIPELINE",
       inquireText: "想交流合作、邀請展示或了解最新學生項目進度？",
       inquireCta: "電郵聯絡 AICMLAB",
     },
@@ -418,7 +465,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       description:
         "以生成式 AI 為核心協同工具，培育學生從科技用家成為具實戰經驗的產品創造者。",
       contactHeading: "官方聯絡",
-      linksHeading: "快速導覽與連結",
+      linksHeading: "快速導覽與已上線系統",
       emailLabel: "學會電郵",
       copyEmail: "複製電郵",
       copiedEmail: "已複製",
@@ -430,12 +477,12 @@ export const CONTENT: Record<Lang, SiteContent> = {
   },
   en: {
     nav: {
+      home: "Home",
       about: "About",
       philosophy: "Philosophy",
       projects: "Projects",
       contact: "Contact",
       schoolShort: "HKMA K. S. Lo College",
-      launchProjects: "View Projects",
     },
     hero: {
       badge: "HKMA K. S. Lo College · Founded 2026",
@@ -446,7 +493,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       sloganLine2Accent: "Product.",
       intro:
         "Lowering the technical barrier to software creation through generative AI co-building—guiding students from passive tech consumers to active creators inside an immersive startup studio experience.",
-      ctaPrimary: "Explore Active Projects",
+      ctaPrimary: "Explore All 4 Projects",
       ctaSecondary: "How We Operate",
       metrics: [
         {
@@ -460,9 +507,9 @@ export const CONTENT: Record<Lang, SiteContent> = {
           sub: "Every member ships at least one product per year",
         },
         {
-          value: "Info Day '26",
-          label: "Product Showcase",
-          sub: "GenAI Makers 2026 live launch completed",
+          value: "3 Live · 1 Dev",
+          label: "Core Product Portfolio",
+          sub: "3 live web apps shipped · 1 actively building",
         },
         {
           value: "Shenzhen '26",
@@ -470,6 +517,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
           sub: "Preparing for Maker Faire Shenzhen 2026",
         },
       ],
+      featuredTitle: "Live Systems Snapshot",
+      featuredSubtitle:
+        "Click any live product below to launch the web app directly",
+      viewAllProjects: "View All Projects (incl. In Progress)",
+      launchShort: "Launch",
     },
     about: {
       eyebrow: "01 / ABOUT AICMLAB",
@@ -616,30 +668,39 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     projects: {
-      eyebrow: "03 / ACTIVE PROJECTS",
-      heading: "Shipped Products & Active Pipeline",
+      eyebrow: "03 / PROJECTS",
+      heading: "Shipped Products & Active Builds",
       subheading:
-        "Click into any live project to try the real application directly. Additional 2026 cohort builds under our One-Member-One-Product program are actively in progress.",
-      liveCountLabel: "1 Live · 2026 Cohort Building",
-      flagshipBadge: "FLAGSHIP LAUNCH · LIVE NOW",
+        "Spanning sports tech, physics education, interactive mystery, and family wellbeing. Click any live product to launch immediately; upcoming builds are updated as they ship.",
+      summaryPill: "3 Live · 1 In Progress",
+      filterAll: "All Projects",
+      filterLive: "Live",
+      filterBuilding: "In Progress",
       developerLabel: "Project Leader / Developer",
-      featuresLabel: "Key Capabilities",
-      liveProjects: [
+      highlightsLabel: "Key Highlights",
+      buildingNotice:
+        "Currently in active development. A public launch link will be added once testing completes.",
+      items: [
         {
           id: "artemis-realhit",
           code: "PROJECT // 01",
           name: "Artemis: RealHit — Effective Practice Tracker",
           subtitle: "Real-time archery form verification and effective arrow logger",
           category: "Sports Tech · AI Vision",
+          status: "live",
           statusLabel: "LIVE",
+          tagline:
+            "“Making every arrow count—so no athlete's dedication ever goes to waste.”",
           summary:
-            "In archery, what your body feels rarely matches your exact biomechanical form—high volume alone does not guarantee correct repetition. RealHit pairs instant camera replay with joint-range checks so athletes track every truly effective shot.",
-          quote:
-            "“RealHit strives to make every arrow count—ensuring no athlete's dedication ever goes to waste.”",
-          features: [
-            "Real-Time Camera Replay",
-            "Effective Arrow Logging",
-            "Joint-Angle Range Verification",
+            "In archery, physical sensation rarely matches exact biomechanical form. RealHit pairs instant camera replay with joint-range checks so athletes confirm proper form and log every genuinely effective shot.",
+          highlights: [
+            "Real-time camera replay & local recording",
+            "Automated effective arrow count logging",
+            "3-joint angle range verification",
+          ],
+          stats: [
+            { value: "3 Joints", label: "Live angle verification" },
+            { value: "Real-Time", label: "Camera replay & logging" },
           ],
           developerName: "Cherry Wang (王芊茹)",
           developerRoles: [
@@ -650,55 +711,91 @@ export const CONTENT: Record<Lang, SiteContent> = {
           url: SITE_LINKS.realhitUrl,
           urlDisplay: "aicmlab-kslo.github.io/artemis-realhit",
           ctaLabel: "Launch RealHit Live App",
-          preview: {
-            headerLabel: "RealHit · Practice Session",
-            liveTag: "LIVE WEB APP",
-            metricLabel: "Effective Shots",
-            metricUnit: "valid arrows",
-            jointsLabel: "Joint Range Check (3 Joints)",
-            jointsStatus: "All In Range · Valid Shot",
-            joints: [
-              { name: "Bow Shoulder", angle: "92°", ok: true },
-              { name: "Draw Elbow", angle: "168°", ok: true },
-              { name: "Torso Alignment", angle: "176°", ok: true },
-            ],
-            ruleCaption:
-              "An arrow counts as effective only when all configured joints stay within target range.",
-          },
+          accent: "blue",
         },
-      ],
-      pipelineTitle: "2026 Cohort Pipeline",
-      pipelineSubtitle:
-        "Under our One-Member-One-Product commitment, fellow members are actively iterating through mentorship reviews. New clickable launches will publish here upon completion.",
-      upcomingSlots: [
         {
+          id: "phyverse",
           code: "PROJECT // 02",
-          batch: "Cohort 2026",
-          title: "Campus & Everyday Utility Build",
-          description:
-            "Student-led application addressing practical school and daily workflow friction—currently in iterative build and teacher review.",
-          statusLabel: "In Development",
-          target: "Target: Maker Faire Shenzhen 2026",
+          name: "PhyVerse",
+          subtitle: "HKDSE Physics 3D Interactive Learning Platform",
+          category: "EdTech · 3D Simulation",
+          status: "live",
+          statusLabel: "LIVE",
+          tagline: "“At Your Fingertips, Beyond the Textbook.”",
+          summary:
+            "Solving the invisibility of microscopic physics and limited lab apparatus by recreating real-time 3D experiments and dynamic DSE practice right in the browser—zero installation, zero sign-up.",
+          highlights: [
+            "15 interactive 3D experiments across 5 core HKDSE topics",
+            "31 dynamic question templates with step-by-step marking & 2x weak-topic flagging",
+            "100% on-device handwriting OCR—zero cloud upload for full privacy",
+          ],
+          stats: [
+            { value: "15", label: "Interactive 3D Labs" },
+            { value: "31", label: "HKDSE Question Templates" },
+          ],
+          developerName: "Angus Tam (譚焯桸)",
+          developerRoles: [
+            "Vice-Chair, AI Coding Makers LAB",
+            "Physics & ICT Elective Student",
+          ],
+          url: SITE_LINKS.phyverseUrl,
+          urlDisplay: "phyverse-gvdvrhan.manus.space",
+          ctaLabel: "Launch PhyVerse Platform",
+          accent: "teal",
         },
         {
+          id: "redacted",
           code: "PROJECT // 03",
-          batch: "Cohort 2026",
-          title: "Social Impact & Community Solution",
-          description:
-            "AI-assisted software designed with human-centered care for community needs—currently in prototyping and validation.",
-          statusLabel: "Prototyping",
-          target: "Target: Maker Faire Shenzhen 2026",
+          name: "Redacted (絕密檔案)",
+          subtitle: "Single-Player Murder Mystery Experience",
+          category: "Interactive Narrative · GenAI",
+          status: "live",
+          statusLabel: "LIVE",
+          tagline: "“One click, a truth that is yours alone.”",
+          summary:
+            "Removing the barriers of scarce scripts, missing hosts, and hard-to-gather groups. Free, no sign-up, no install—open a link to play a tailored 4–10 player mystery scaled from 5 minutes to 4 hours.",
+          highlights: [
+            "One-tap custom case generation (4–10 roles · 5 min to 4 hr)",
+            "Crime-scene investigation, clue presentation & pivotal plot choices",
+            "4 distinct endings (Proof, Inference, Misread, Silence)",
+          ],
+          stats: [
+            { value: "4–10 Roles", label: "Custom case scale" },
+            { value: "4 Endings", label: "Driven by your reasoning" },
+          ],
+          developerName: "Sofia Tse (謝凱晴)",
+          developerRoles: ["Vice-Chair, AI Coding Makers LAB"],
+          url: SITE_LINKS.redactedUrl,
+          urlDisplay: "kaisha-csku6w35.manus.space",
+          ctaLabel: "Launch Redacted",
+          accent: "violet",
         },
         {
-          code: "PROJECT // NEXT",
-          batch: "One Member, One Product",
-          title: "Upcoming Member Releases",
-          description:
-            "Reserved showcase slot for upcoming 2026 cohort projects. Each release will appear here with direct live links once shipped.",
-          statusLabel: "Reserved Slot",
-          target: "Shipping Throughout 2026",
+          id: "famnook",
+          code: "PROJECT // 04",
+          name: "FamNook — Family Communication Helper",
+          subtitle: "Turning unspoken feelings into visible signals",
+          category: "Family & Wellbeing",
+          status: "building",
+          statusLabel: "IN PROGRESS",
+          tagline: "“Know their world, embrace them right.”",
+          summary:
+            "Bridging everyday communication gaps between parents and children without heavy lecturing—helping families quietly signal their needs, listen to each other's stories, and rebuild closeness.",
+          highlights: [
+            "Visible Mood Weather Bubble (avatar signals how you want to be met today)",
+            "Two-Way Icebreaker Box (daily prompts unlocked only when both reply)",
+            "Family Quest System (send warm everyday quests & save shared photo memories)",
+          ],
+          developerName: "Leung Lok Ching (梁樂晴)",
+          developerRoles: ["Member, AI Coding Makers LAB"],
+          ctaLabel: "In Development · Coming Soon",
+          accent: "rose",
         },
       ],
+      reservedTitle: "More 2026 One-Member-One-Product Builds Underway",
+      reservedDescription:
+        "Fellow club members are progressing through product reviews and 1-on-1 teacher mentorship toward Maker Faire Shenzhen 2026. New live links will be added here as they ship.",
+      reservedBadge: "COHORT 2026 · PIPELINE",
       inquireText:
         "Interested in collaborating, inviting our team to showcase, or following upcoming student launches?",
       inquireCta: "Email AICMLAB",
@@ -708,7 +805,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       description:
         "Empowering students with generative AI to evolve from everyday tech users into hands-on product creators.",
       contactHeading: "Contact",
-      linksHeading: "Navigation & Links",
+      linksHeading: "Navigation & Live Apps",
       emailLabel: "Official Email",
       copyEmail: "Copy",
       copiedEmail: "Copied",
