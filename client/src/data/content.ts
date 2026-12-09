@@ -772,7 +772,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       schoolLabel: "Host Institution",
       schoolValue: "HKMA K. S. Lo College",
       advisorLabel: "Teacher-in-Charge",
-      advisorValue: "Edith Lee (Lee Yik Tung)",
+      advisorValue: "LEE YIK TUNG",
       pillarsTitle: "Startup Operating Cadence",
       pillars: [
         {
@@ -865,7 +865,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
               role: "Vice-Chair",
               isLeader: true,
             },
-            { className: "5B", name: "Li Zizhang" },
+            { className: "5B", name: "Li Zi Zhang" },
             { className: "4A", name: "Leung Lok Ching" },
             { className: "4D", name: "Lei King Yin Karin" },
             { className: "3B", name: "Luo Yuen King" },

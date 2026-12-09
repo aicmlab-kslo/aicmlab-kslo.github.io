@@ -375,27 +375,27 @@ export function AboutSection({ t }: AboutSectionProps) {
                             {leaders.map((m) => (
                               <div
                                 key={`${m.className}-${m.name}`}
-                                className="flex items-center justify-between rounded-xl border border-blue-200/90 bg-white px-4 py-3 shadow-2xs dark:border-cyan-500/30 dark:bg-slate-900/90"
+                                className="flex flex-col gap-1.5 rounded-xl border border-blue-200/90 bg-white px-4 py-3 shadow-2xs dark:border-cyan-500/30 dark:bg-slate-900/90"
                               >
-                                <div className="flex items-center gap-2.5">
+                                <div className="flex items-center justify-between gap-2">
                                   <span className="font-mono text-xs font-semibold text-blue-700 dark:text-cyan-400">
                                     {m.className}
                                   </span>
-                                  <span className="text-sm font-bold text-[#0B1220] dark:text-white">
-                                    {m.name}
-                                  </span>
+                                  {m.role && (
+                                    <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-cyan-500/15 dark:text-cyan-300">
+                                      {m.role}
+                                    </span>
+                                  )}
                                 </div>
-                                {m.role && (
-                                  <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-cyan-500/15 dark:text-cyan-300">
-                                    {m.role}
-                                  </span>
-                                )}
+                                <div className="whitespace-nowrap text-sm font-bold text-[#0B1220] dark:text-white">
+                                  {m.name}
+                                </div>
                               </div>
                             ))}
                           </div>
                         )}
 
-                        <div className="grid grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-2 xl:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
                           {regular.map((m) => (
                             <div
                               key={`${m.className}-${m.name}`}
@@ -404,7 +404,7 @@ export function AboutSection({ t }: AboutSectionProps) {
                               <span className="w-6 shrink-0 font-mono text-xs font-medium text-slate-400 dark:text-slate-500">
                                 {m.className}
                               </span>
-                              <span className="text-sm font-medium text-[#0B1220] dark:text-slate-100">
+                              <span className="whitespace-nowrap text-sm font-medium text-[#0B1220] dark:text-slate-100">
                                 {m.name}
                               </span>
                             </div>
