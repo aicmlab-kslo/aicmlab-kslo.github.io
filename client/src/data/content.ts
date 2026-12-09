@@ -140,6 +140,11 @@ export interface SiteContent {
     developerLabel: string;
     highlightsLabel: string;
     buildingNotice: string;
+    expandDetails: string;
+    collapseDetails: string;
+    expandAll: string;
+    collapseAll: string;
+    launchShort: string;
     items: ProjectItem[];
     reservedTitle: string;
     reservedDescription: string;
@@ -224,7 +229,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       eyebrow: "01 / ABOUT AICMLAB",
       heading: "以初創團隊節奏運作的校園創科實驗室",
       lead: "我們不只教語法，更在校園內建立一套接近科技初創公司的產品研發制度。每一位成員既是問題觀察者，也是產品負責人。",
-      heritageLabel: "學會沿革",
+      heritageLabel: "學會背景",
       heritageText:
         "AICMLAB 於 2026 年在香港管理專業協會羅桂祥中學成立，前身為 Artemis 運動科技學會。我們把過往跨學科實作基因延伸至生成式 AI 協同開發，讓學生能專注於解決真實問題與打磨產品體驗。",
       schoolLabel: "所屬學校",
@@ -426,6 +431,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
       developerLabel: "項目負責人 / 開發者",
       highlightsLabel: "核心亮點",
       buildingNotice: "目前仍在開發打磨中，完成測試後將開放線上體驗連結。",
+      expandDetails: "展開詳情",
+      collapseDetails: "收起詳情",
+      expandAll: "全部展開",
+      collapseAll: "全部收起",
+      launchShort: "開啟應用",
       items: [
         {
           id: "artemis-realhit",
@@ -611,7 +621,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       eyebrow: "01 / ABOUT AICMLAB",
       heading: "A Student Tech Lab Run Like a Real Startup Studio",
       lead: "We go beyond syntax exercises by operating on a real product cadence—turning every student member into a problem finder, builder, and product owner.",
-      heritageLabel: "Origin & Evolution",
+      heritageLabel: "Club Background",
       heritageText:
         "Founded in 2026 at HKMA K. S. Lo College as the successor to the Artemis Sports Tech Club, AICMLAB channels hands-on engineering heritage into generative AI co-development so students focus on real problems and shipping polished products.",
       schoolLabel: "Host Institution",
@@ -823,6 +833,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
       highlightsLabel: "Key Highlights",
       buildingNotice:
         "Currently in active development. A public launch link will be added once testing completes.",
+      expandDetails: "View Details",
+      collapseDetails: "Hide Details",
+      expandAll: "Expand All",
+      collapseAll: "Collapse All",
+      launchShort: "Launch",
       items: [
         {
           id: "artemis-realhit",
