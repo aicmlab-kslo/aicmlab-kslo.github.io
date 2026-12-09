@@ -41,6 +41,9 @@ function renderAwardBadgeIcon(kind?: HeritageAward["kind"]) {
 export function AboutSection({ t }: AboutSectionProps) {
   const awards = t.heritageAwards ?? [];
   const media = t.mediaCoverage ?? [];
+  const cohorts = t.rosterCohorts ?? [];
+  const [selectedCohortIdx, setSelectedCohortIdx] = useState(0);
+  const activeCohort = cohorts[selectedCohortIdx] ?? cohorts[0];
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [canPrev, setCanPrev] = useState(false);
@@ -129,18 +132,30 @@ export function AboutSection({ t }: AboutSectionProps) {
                 {t.heritageText}
               </p>
               <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-slate-800">
-                <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  {t.schoolLabel}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      {t.schoolLabel}
+                    </div>
+                    <a
+                      href={SITE_LINKS.schoolUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[#0B1220] transition-colors hover:text-blue-700 dark:text-white dark:hover:text-cyan-300"
+                    >
+                      <span>{t.schoolValue}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      {t.advisorLabel}
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-[#0B1220] dark:text-white">
+                      {t.advisorValue}
+                    </div>
+                  </div>
                 </div>
-                <a
-                  href={SITE_LINKS.schoolUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[#0B1220] transition-colors hover:text-blue-700 dark:text-white dark:hover:text-cyan-300"
-                >
-                  <span>{t.schoolValue}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                </a>
               </div>
             </div>
           </div>
@@ -257,6 +272,152 @@ export function AboutSection({ t }: AboutSectionProps) {
             })}
           </div>
         </div>
+
+        {/* Block 2.5: Interactive Member Roster (2026-2027 / 2025-2026 / 2024-2025) */}
+        {activeCohort && (
+          <div className="border-t border-slate-200/80 pt-14 dark:border-slate-800">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-blue-700 uppercase dark:text-cyan-400">
+                  {t.rosterEyebrow}
+                </p>
+                <h2
+                  className="mt-2 text-2xl font-bold tracking-tight text-[#0B1220] dark:text-white sm:text-3xl"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {t.rosterTitle}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {t.rosterSubtitle}
+                </p>
+              </div>
+
+              {/* Cohort Year Switcher */}
+              <div
+                role="tablist"
+                aria-label="Member roster cohorts"
+                className="inline-flex w-fit shrink-0 flex-wrap items-center gap-1 rounded-full border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-900"
+              >
+                {cohorts.map((cohort, idx) => {
+                  const active = idx === selectedCohortIdx;
+                  return (
+                    <button
+                      key={cohort.year}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSelectedCohortIdx(idx)}
+                      className={`rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
+                        active
+                          ? "bg-[#0B1220] text-white shadow-xs dark:bg-white dark:text-[#070B14]"
+                          : "text-slate-600 hover:text-[#0B1220] dark:text-slate-300 dark:hover:text-white"
+                      }`}
+                    >
+                      {cohort.year}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Clean Editorial Roster Card */}
+            <div className="mt-7 overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/60 p-6 transition-colors dark:border-slate-800 dark:bg-[#0D1322] sm:p-8 lg:p-10">
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+                {/* Left Cohort Identity Column */}
+                <div className="flex flex-col justify-between lg:col-span-4 lg:border-r lg:border-slate-200/90 lg:pr-8 dark:lg:border-slate-800">
+                  <div>
+                    <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-blue-700 ring-1 ring-blue-200 dark:bg-blue-500/15 dark:text-cyan-300 dark:ring-blue-500/30">
+                      {activeCohort.badge}
+                    </span>
+                    <p className="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">
+                      {activeCohort.clubName}
+                    </p>
+                    <h3
+                      className="mt-1.5 text-3xl font-bold tracking-tight text-[#0B1220] dark:text-white"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {t.rosterHeadingInCard}
+                    </h3>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center rounded-full border border-slate-300 bg-white px-4 py-1 font-mono text-xs font-semibold text-[#0B1220] dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+                      {activeCohort.year}
+                    </span>
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                      {activeCohort.countLabel}
+                    </span>
+                  </div>
+
+                  <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-slate-800">
+                    <div className="font-mono text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                      {t.advisorLabel}
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-[#0B1220] dark:text-white">
+                      {t.advisorValue}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Roster Members Grid */}
+                <div className="lg:col-span-8 lg:pl-2">
+                  {(() => {
+                    const leaders = activeCohort.members.filter(
+                      (m) => m.isLeader
+                    );
+                    const regular = activeCohort.members.filter(
+                      (m) => !m.isLeader
+                    );
+                    return (
+                      <div className="space-y-5">
+                        {leaders.length > 0 && (
+                          <div className="grid gap-3 sm:grid-cols-3">
+                            {leaders.map((m) => (
+                              <div
+                                key={`${m.className}-${m.name}`}
+                                className="flex items-center justify-between rounded-xl border border-blue-200/90 bg-white px-4 py-3 shadow-2xs dark:border-cyan-500/30 dark:bg-slate-900/90"
+                              >
+                                <div className="flex items-center gap-2.5">
+                                  <span className="font-mono text-xs font-semibold text-blue-700 dark:text-cyan-400">
+                                    {m.className}
+                                  </span>
+                                  <span className="text-sm font-bold text-[#0B1220] dark:text-white">
+                                    {m.name}
+                                  </span>
+                                </div>
+                                {m.role && (
+                                  <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-cyan-500/15 dark:text-cyan-300">
+                                    {m.role}
+                                  </span>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        <div className="grid grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-2 xl:grid-cols-3">
+                          {regular.map((m) => (
+                            <div
+                              key={`${m.className}-${m.name}`}
+                              className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white/80 dark:hover:bg-slate-800/50"
+                            >
+                              <span className="w-6 shrink-0 font-mono text-xs font-medium text-slate-400 dark:text-slate-500">
+                                {m.className}
+                              </span>
+                              <span className="text-sm font-medium text-[#0B1220] dark:text-slate-100">
+                                {m.name}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Block 3: Predecessor Club Achievements — Single-Row Horizontal Carousel */}
         {awards.length > 0 && (

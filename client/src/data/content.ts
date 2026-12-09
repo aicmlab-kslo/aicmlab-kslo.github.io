@@ -38,6 +38,21 @@ export interface MediaCoverage {
   cta: string;
 }
 
+export interface RosterMember {
+  className: string;
+  name: string;
+  role?: string;
+  isLeader?: boolean;
+}
+
+export interface RosterCohort {
+  year: string;
+  clubName: string;
+  badge: string;
+  countLabel: string;
+  members: RosterMember[];
+}
+
 export interface PhilosophyPillar {
   index: string;
   title: string;
@@ -107,10 +122,17 @@ export interface SiteContent {
     heritageText: string;
     schoolLabel: string;
     schoolValue: string;
+    advisorLabel: string;
+    advisorValue: string;
     pillarsTitle: string;
     pillars: OperatingPillar[];
     milestonesTitle: string;
     milestones: MilestoneItem[];
+    rosterEyebrow: string;
+    rosterTitle: string;
+    rosterSubtitle: string;
+    rosterHeadingInCard: string;
+    rosterCohorts: RosterCohort[];
     heritageAwardsEyebrow: string;
     heritageAwardsTitle: string;
     heritageAwardsSubtitle: string;
@@ -236,6 +258,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
         "AICMLAB 於 2026 年在香港管理專業協會羅桂祥中學成立，前身為 Artemis 運動科技學會。我們把過往跨學科實作基因延伸至生成式 AI 協同開發，讓學生能專注於解決真實問題與打磨產品體驗。",
       schoolLabel: "所屬學校",
       schoolValue: "香港管理專業協會羅桂祥中學（HKMA K. S. Lo College）",
+      advisorLabel: "負責老師",
+      advisorValue: "李奕潼 Edith Lee（Lee Yik Tung）",
       pillarsTitle: "初創運作機制",
       pillars: [
         {
@@ -295,6 +319,82 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "集結新一輪「一人一成品」成員項目，準備走出校園參與大型國際創客盛會。",
           status: "upcoming",
           statusLabel: "籌備中",
+        },
+      ],
+      rosterEyebrow: "TEAM & ALUMNI // 2024 — 2027",
+      rosterTitle: "學會成員名單",
+      rosterSubtitle:
+        "由前身 Artemis 運動科技學會延續至 AI Coding Makers Lab，記錄每一屆並肩創作的同學（可切換年份查閱）。",
+      rosterHeadingInCard: "會員名單",
+      rosterCohorts: [
+        {
+          year: "2026 - 2027",
+          clubName: "AI Coding Makers Lab",
+          badge: "本屆 · CURRENT",
+          countLabel: "共 14 位成員",
+          members: [
+            { className: "4D", name: "王芊茹", role: "主席", isLeader: true },
+            { className: "5A", name: "譚焯桸", role: "副主席", isLeader: true },
+            { className: "4A", name: "謝凱晴", role: "副主席", isLeader: true },
+            { className: "4A", name: "梁樂晴" },
+            { className: "4B", name: "李梓章" },
+            { className: "4D", name: "李敬賢" },
+            { className: "3B", name: "羅元景" },
+            { className: "3C", name: "李嘉媛" },
+            { className: "3D", name: "曹子朗" },
+            { className: "2A", name: "謝凱琳" },
+            { className: "1C", name: "廖家熙" },
+            { className: "1D", name: "陳言儁" },
+            { className: "1D", name: "林祉誠" },
+            { className: "1D", name: "鄧晉韜" },
+          ],
+        },
+        {
+          year: "2025 - 2026",
+          clubName: "Artemis 運動科技學會",
+          badge: "前身學會",
+          countLabel: "共 19 位成員",
+          members: [
+            { className: "5A", name: "周健霖" },
+            { className: "5D", name: "劉善彤" },
+            { className: "4A", name: "黃淦峰" },
+            { className: "3A", name: "張凱鋒" },
+            { className: "3A", name: "徐弘靖" },
+            { className: "3B", name: "王家軒" },
+            { className: "3C", name: "黃梓朗" },
+            { className: "3C", name: "利昶昇" },
+            { className: "3C", name: "張巽榮" },
+            { className: "3C", name: "文建熹" },
+            { className: "3D", name: "梁樂晴" },
+            { className: "3D", name: "劉芷蔚" },
+            { className: "3D", name: "李敬賢" },
+            { className: "3D", name: "吳珈滙" },
+            { className: "3D", name: "謝凱晴" },
+            { className: "3D", name: "廖梓宏" },
+            { className: "2B", name: "何宇軒" },
+            { className: "2C", name: "李嘉媛" },
+            { className: "1C", name: "梁翰林" },
+          ],
+        },
+        {
+          year: "2024 - 2025",
+          clubName: "Artemis 運動科技學會",
+          badge: "創會屆別",
+          countLabel: "共 12 位成員",
+          members: [
+            { className: "5A", name: "陳美冰" },
+            { className: "5A", name: "王雨桐" },
+            { className: "5A", name: "樊泳雯" },
+            { className: "5A", name: "羅勁山" },
+            { className: "5B", name: "曾梓軒" },
+            { className: "5D", name: "林靜蕾" },
+            { className: "5D", name: "李亦鐮" },
+            { className: "4A", name: "周健霖" },
+            { className: "4A", name: "黃燃亮" },
+            { className: "4D", name: "劉善彤" },
+            { className: "3D", name: "吳善欣" },
+            { className: "3D", name: "陳昊均" },
+          ],
         },
       ],
       heritageAwardsEyebrow: "HERITAGE // ARTEMIS SPORTS TECH CLUB",
@@ -586,7 +686,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "雙方作答才解鎖的「破冰盲盒」（隨機問題＋自由發問）",
             "雙方互相派發並拍照留念的親子任務系統",
           ],
-          developerName: "梁樂晴 Leung Lok Ching",
+          developerName: "梁樂晴 Chloe Leung",
           developerRoles: ["AI Coding Makers LAB 成員"],
           ctaLabel: "開發打磨中 · 即將上線",
           accent: "rose",
@@ -671,6 +771,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
         "Founded in 2026 at HKMA K. S. Lo College as the successor to the Artemis Sports Tech Club, AICMLAB channels hands-on engineering heritage into generative AI co-development so students focus on real problems and shipping polished products.",
       schoolLabel: "Host Institution",
       schoolValue: "HKMA K. S. Lo College (香港管理專業協會羅桂祥中學)",
+      advisorLabel: "Teacher-in-Charge",
+      advisorValue: "Edith Lee (Lee Yik Tung · 李奕潼)",
       pillarsTitle: "Startup Operating Cadence",
       pillars: [
         {
@@ -731,6 +833,97 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "Preparing our 2026 cohort of student products to take our creations beyond campus onto an international maker stage.",
           status: "upcoming",
           statusLabel: "Preparing",
+        },
+      ],
+      rosterEyebrow: "TEAM & ALUMNI // 2024 — 2027",
+      rosterTitle: "Club Member Roster",
+      rosterSubtitle:
+        "From Artemis Sports Tech Club to AI Coding Makers Lab—honoring every cohort of student makers (switch academic years to browse).",
+      rosterHeadingInCard: "Members",
+      rosterCohorts: [
+        {
+          year: "2026 - 2027",
+          clubName: "AI Coding Makers Lab",
+          badge: "CURRENT COHORT",
+          countLabel: "14 Members",
+          members: [
+            {
+              className: "4D",
+              name: "Cherry Wang",
+              role: "Chair",
+              isLeader: true,
+            },
+            {
+              className: "5A",
+              name: "Angus Tam",
+              role: "Vice-Chair",
+              isLeader: true,
+            },
+            {
+              className: "4A",
+              name: "Sofia Tse",
+              role: "Vice-Chair",
+              isLeader: true,
+            },
+            { className: "4A", name: "Chloe Leung" },
+            { className: "4B", name: "李梓章" },
+            { className: "4D", name: "Lei King Yin Karin" },
+            { className: "3B", name: "羅元景" },
+            { className: "3C", name: "Li Ka Wun" },
+            { className: "3D", name: "曹子朗" },
+            { className: "2A", name: "謝凱琳" },
+            { className: "1C", name: "廖家熙" },
+            { className: "1D", name: "陳言儁" },
+            { className: "1D", name: "林祉誠" },
+            { className: "1D", name: "鄧晉韜" },
+          ],
+        },
+        {
+          year: "2025 - 2026",
+          clubName: "Artemis Sports Tech Club",
+          badge: "PREDECESSOR CLUB",
+          countLabel: "19 Members",
+          members: [
+            { className: "5A", name: "Chow Kin Lam" },
+            { className: "5D", name: "Lau Sin Tung" },
+            { className: "4A", name: "Wong Kam Fung Ryan" },
+            { className: "3A", name: "Zhang Hoi Fung" },
+            { className: "3A", name: "Chui Wang Ching" },
+            { className: "3B", name: "Wong Ka Hin" },
+            { className: "3C", name: "Wong Tsz Long Matthew" },
+            { className: "3C", name: "Tansley Alfred" },
+            { className: "3C", name: "Cheung Shun Wing" },
+            { className: "3C", name: "Man Kin Hei" },
+            { className: "3D", name: "Leung Lok Ching" },
+            { className: "3D", name: "Lau Tsz Wai" },
+            { className: "3D", name: "Lei King Yin Karin" },
+            { className: "3D", name: "Ng Ka Wui" },
+            { className: "3D", name: "Tse Hoi Ching" },
+            { className: "3D", name: "Liu Tsz Wang" },
+            { className: "2B", name: "Ho Yu Hin" },
+            { className: "2C", name: "Li Ka Wun" },
+            { className: "1C", name: "Leung Hon Lam" },
+          ],
+        },
+        {
+          year: "2024 - 2025",
+          clubName: "Artemis Sports Tech Club",
+          badge: "FOUNDING COHORT",
+          countLabel: "12 Members",
+          members: [
+            { className: "5A", name: "Chen Mei Ping" },
+            { className: "5A", name: "Wang Yutong" },
+            { className: "5A", name: "Fan Wing Man" },
+            { className: "5A", name: "Lo King Shan" },
+            { className: "5B", name: "Zeng Zixuan" },
+            { className: "5D", name: "Lin Ching Lui" },
+            { className: "5D", name: "Lee Yik Lim" },
+            { className: "4A", name: "Chow Kin Lam" },
+            { className: "4A", name: "Wong Yin Leong" },
+            { className: "4D", name: "Lau Sin Tung" },
+            { className: "3D", name: "Ng Sin Yan Virgilia" },
+            { className: "3D", name: "Chan Ho Kwan" },
+          ],
         },
       ],
       heritageAwardsEyebrow: "HERITAGE // ARTEMIS SPORTS TECH CLUB",
@@ -1032,7 +1225,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "Two-Way Icebreaker Box (daily prompts unlocked only when both reply)",
             "Family Quest System (send warm everyday quests & save shared photo memories)",
           ],
-          developerName: "Leung Lok Ching (梁樂晴)",
+          developerName: "Chloe Leung (梁樂晴)",
           developerRoles: ["Member, AI Coding Makers LAB"],
           ctaLabel: "In Development · Coming Soon",
           accent: "rose",
