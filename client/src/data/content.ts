@@ -402,7 +402,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       heritageAwardsEyebrow: "04 / ACHIEVEMENTS",
       heritageAwardsTitle: "學會成就與實戰紀錄",
       heritageAwardsSubtitle:
-        "由 Artemis 運動科技學會起步並延續至今的 AICMLAB，團隊一直活躍於學界賽事、大灣區及海外創客展覽與教育博覽，以實作成果累積口碑。",
+        "由 Artemis 運動科技學會延續至今，團隊於學界賽事、海內外創客展與教育博覽屢獲肯定。",
       heritageAwards: [
         {
           year: "2024",
@@ -942,7 +942,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       heritageAwardsEyebrow: "04 / ACHIEVEMENTS",
       heritageAwardsTitle: "Achievements & Track Record",
       heritageAwardsSubtitle:
-        "From our roots as Artemis Sports Tech Club through today's AICMLAB, our team has earned recognition across inter-school competitions, international maker fairs, and education expos.",
+        "From Artemis Sports Tech Club to AICMLAB, our team has earned recognition across competitions, maker fairs, and education expos.",
       heritageAwards: [
         {
           year: "2024",

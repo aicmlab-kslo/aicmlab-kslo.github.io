@@ -153,7 +153,7 @@ export function AchievementsSection({ t, lang }: AchievementsSectionProps) {
                 <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-[#0B1220] dark:text-white sm:text-4xl">
                   {t.heritageAwardsTitle}
                 </h1>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+                <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
                   {t.heritageAwardsSubtitle}
                 </p>
               </div>
