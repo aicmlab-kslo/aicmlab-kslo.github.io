@@ -13,11 +13,11 @@ import { SITE_LINKS, type SiteContent, type TabId } from "@/data/content";
 
 interface FooterSectionProps {
   t: SiteContent["footer"];
-  nav: SiteContent["nav"];
+  nav?: SiteContent["nav"];
   onSelectTab: (tab: TabId) => void;
 }
 
-export function FooterSection({ t, nav, onSelectTab }: FooterSectionProps) {
+export function FooterSection({ t, onSelectTab }: FooterSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -40,208 +40,104 @@ export function FooterSection({ t, nav, onSelectTab }: FooterSectionProps) {
       id="contact"
       className="mt-auto border-t border-slate-200 bg-[#F8FAFC] text-slate-600 transition-colors duration-200 dark:border-slate-800 dark:bg-[#0A101D] dark:text-slate-400"
     >
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-5">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-8 lg:px-8">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+          {/* Compact Brand Block (No Description) */}
+          <div className="flex items-center gap-3.5">
             <button
               type="button"
               onClick={() => onSelectTab("home")}
-              className="focus:outline-none"
+              className="shrink-0 focus:outline-none"
               aria-label="AICMLAB Home"
             >
               <img
                 src="/images/aicmlab-logo.webp"
                 alt="AICMLAB Logo"
-                className="h-9 w-auto object-contain"
+                className="h-8 w-auto object-contain"
               />
             </button>
-            <p className="mt-4 font-mono text-xs font-semibold tracking-wider text-[#0B1220] uppercase dark:text-white">
-              AI CODING MAKERS LAB · AI 編程創科學會
-            </p>
-            <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-              {t.schoolFull}
-            </p>
-            <p className="mt-3.5 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {t.description}
-            </p>
-            <p className="mt-4 font-mono text-xs font-semibold text-blue-700 dark:text-cyan-400">
-              Code your Vibe, Make your Product.
-            </p>
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-semibold tracking-wider text-[#0B1220] uppercase dark:text-white">
+                AI CODING MAKERS LAB · AI 編程創科學會
+              </p>
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                <span className="text-slate-500 dark:text-slate-400">
+                  {t.schoolFull}
+                </span>
+                <span className="text-slate-300 dark:text-slate-700">·</span>
+                <span className="font-mono font-medium text-blue-700 dark:text-cyan-400">
+                  Code your Vibe, Make your Product.
+                </span>
+              </div>
+            </div>
           </div>
 
-          {/* Contact Column */}
-          <div className="lg:col-span-4">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
+          {/* Compact Official Contact Pills */}
+          <div className="flex flex-col gap-2 lg:items-end">
+            <span className="font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
               {t.contactHeading}
-            </h3>
-
-            <div className="mt-4 space-y-3">
-              {/* Email */}
-              <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#0D1322]">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                    <Mail className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" />
-                    {t.emailLabel}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-[#0B1220] dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                        <span>{t.copiedEmail}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3 w-3" />
-                        <span>{t.copyEmail}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Email Pill with Inline Copy */}
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white py-1 pr-1.5 pl-3 text-xs dark:border-slate-800 dark:bg-[#0D1322]">
+                <Mail className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-cyan-400" />
                 <a
                   href={`mailto:${SITE_LINKS.email}`}
-                  className="mt-1.5 block break-all font-mono text-xs font-semibold text-[#0B1220] transition-colors hover:text-blue-700 dark:text-white dark:hover:text-cyan-300 sm:text-[13px]"
+                  className="font-mono text-[11px] font-medium text-[#0B1220] transition-colors hover:text-blue-700 dark:text-white dark:hover:text-cyan-300"
                 >
                   {SITE_LINKS.email}
                 </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  title={t.copyEmail}
+                  aria-label={t.copyEmail}
+                  className="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-[#0B1220] dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-white"
+                >
+                  {copied ? (
+                    <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
+                </button>
               </div>
 
-              {/* Instagram */}
+              {/* Instagram Pill */}
               <a
                 href={SITE_LINKS.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-blue-300 dark:border-slate-800 dark:bg-[#0D1322] dark:hover:border-cyan-500/40"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-[#0B1220] transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-800 dark:bg-[#0D1322] dark:text-white dark:hover:border-cyan-500/40 dark:hover:text-cyan-300"
               >
-                <div className="flex items-center gap-2.5">
-                  <Instagram className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-                  <div>
-                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      {t.instagramLabel}
-                    </div>
-                    <div className="font-mono text-xs font-semibold text-[#0B1220] dark:text-white">
-                      {SITE_LINKS.instagramHandle}
-                    </div>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-400 dark:text-slate-500" />
+                <Instagram className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+                <span>{SITE_LINKS.instagramHandle}</span>
+                <ArrowUpRight className="h-3 w-3 text-slate-400" />
               </a>
 
-              {/* School Website */}
+              {/* School Website Pill */}
               <a
                 href={SITE_LINKS.schoolUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-blue-300 dark:border-slate-800 dark:bg-[#0D1322] dark:hover:border-cyan-500/40"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-[#0B1220] transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-800 dark:bg-[#0D1322] dark:text-white dark:hover:border-cyan-500/40 dark:hover:text-cyan-300"
               >
-                <div className="flex items-center gap-2.5">
-                  <Globe className="h-4 w-4 text-blue-600 dark:text-cyan-400" />
-                  <div>
-                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      {t.schoolLinkLabel}
-                    </div>
-                    <div className="font-mono text-xs font-semibold text-[#0B1220] dark:text-white">
-                      hkmakslo.edu.hk
-                    </div>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-400 dark:text-slate-500" />
+                <Globe className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" />
+                <span>hkmakslo.edu.hk</span>
+                <ArrowUpRight className="h-3 w-3 text-slate-400" />
               </a>
             </div>
           </div>
-
-          {/* Navigation & Live Apps Column */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
-              {t.linksHeading}
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectTab("home")}
-                  className="text-slate-600 transition-colors hover:text-[#0B1220] dark:text-slate-300 dark:hover:text-white"
-                >
-                  {nav.home}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectTab("about")}
-                  className="text-slate-600 transition-colors hover:text-[#0B1220] dark:text-slate-300 dark:hover:text-white"
-                >
-                  {nav.about}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectTab("philosophy")}
-                  className="text-slate-600 transition-colors hover:text-[#0B1220] dark:text-slate-300 dark:hover:text-white"
-                >
-                  {nav.philosophy}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectTab("projects")}
-                  className="text-slate-600 transition-colors hover:text-[#0B1220] dark:text-slate-300 dark:hover:text-white"
-                >
-                  {nav.projects}
-                </button>
-              </li>
-              <li className="border-t border-slate-200/80 pt-3 dark:border-slate-800">
-                <a
-                  href={SITE_LINKS.realhitUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 transition-colors hover:text-blue-800 dark:text-cyan-400 dark:hover:text-cyan-300"
-                >
-                  <span>Artemis: RealHit</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_LINKS.phyverseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 transition-colors hover:text-blue-800 dark:text-cyan-400 dark:hover:text-cyan-300"
-                >
-                  <span>PhyVerse</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_LINKS.redactedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 transition-colors hover:text-blue-800 dark:text-cyan-400 dark:hover:text-cyan-300"
-                >
-                  <span>Redacted 絕密檔案</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Copyright Strip */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-200/90 pt-6 dark:border-slate-800 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+        {/* Compact Bottom Copyright Strip */}
+        <div className="mt-5 flex flex-col items-start justify-between gap-2 border-t border-slate-200/80 pt-4 dark:border-slate-800 sm:flex-row sm:items-center">
+          <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
             {t.copyright}
           </p>
           <button
             type="button"
             onClick={scrollTop}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-[#0B1220] dark:text-slate-400 dark:hover:text-white"
+            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition-colors hover:text-[#0B1220] dark:text-slate-400 dark:hover:text-white"
           >
             <span>{t.backToTop}</span>
             <ArrowUp className="h-3.5 w-3.5" />
