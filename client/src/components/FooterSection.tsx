@@ -1,14 +1,9 @@
-import { useState } from "react";
 import {
   ArrowUp,
-  ArrowUpRight,
-  Check,
-  Copy,
   Globe,
   Instagram,
   Mail,
 } from "lucide-react";
-import { toast } from "sonner";
 import { SITE_LINKS, type SiteContent, type TabId } from "@/data/content";
 
 interface FooterSectionProps {
@@ -18,19 +13,6 @@ interface FooterSectionProps {
 }
 
 export function FooterSection({ t, onSelectTab }: FooterSectionProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(SITE_LINKS.email);
-      setCopied(true);
-      toast.success(`${t.copiedEmail}: ${SITE_LINKS.email}`);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${SITE_LINKS.email}`;
-    }
-  };
-
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -40,8 +22,8 @@ export function FooterSection({ t, onSelectTab }: FooterSectionProps) {
       id="contact"
       className="mt-auto border-t border-slate-200 bg-[#F8FAFC] text-slate-600 transition-colors duration-200 dark:border-slate-800 dark:bg-[#0A101D] dark:text-slate-400"
     >
-      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-8 lg:px-8">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           {/* Compact Brand Block (No Description) */}
           <div className="flex items-center gap-3.5">
             <button
@@ -73,59 +55,39 @@ export function FooterSection({ t, onSelectTab }: FooterSectionProps) {
           </div>
 
           {/* Compact Official Contact Pills */}
-          <div className="flex flex-col gap-2 lg:items-end">
-            <span className="font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
-              {t.contactHeading}
+          {/* Minimal Contact Strip: Plain Email Text (No Link) + Icon-Only Buttons */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex select-all items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-slate-500" />
+              <span>{SITE_LINKS.email}</span>
             </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Email Pill with Inline Copy */}
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white py-1 pr-1.5 pl-3 text-xs dark:border-slate-800 dark:bg-[#0D1322]">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-cyan-400" />
-                <a
-                  href={`mailto:${SITE_LINKS.email}`}
-                  className="font-mono text-[11px] font-medium text-[#0B1220] transition-colors hover:text-blue-700 dark:text-white dark:hover:text-cyan-300"
-                >
-                  {SITE_LINKS.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  title={t.copyEmail}
-                  aria-label={t.copyEmail}
-                  className="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-[#0B1220] dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-white"
-                >
-                  {copied ? (
-                    <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                  ) : (
-                    <Copy className="h-3 w-3" />
-                  )}
-                </button>
-              </div>
 
-              {/* Instagram Pill */}
-              <a
-                href={SITE_LINKS.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-[#0B1220] transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-800 dark:bg-[#0D1322] dark:text-white dark:hover:border-cyan-500/40 dark:hover:text-cyan-300"
-              >
-                <Instagram className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
-                <span>{SITE_LINKS.instagramHandle}</span>
-                <ArrowUpRight className="h-3 w-3 text-slate-400" />
-              </a>
+            <span
+              aria-hidden="true"
+              className="hidden h-4 w-px bg-slate-200 dark:bg-slate-800 sm:inline-block"
+            />
 
-              {/* School Website Pill */}
-              <a
-                href={SITE_LINKS.schoolUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-[#0B1220] transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-800 dark:bg-[#0D1322] dark:text-white dark:hover:border-cyan-500/40 dark:hover:text-cyan-300"
-              >
-                <Globe className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" />
-                <span>hkmakslo.edu.hk</span>
-                <ArrowUpRight className="h-3 w-3 text-slate-400" />
-              </a>
-            </div>
+            <a
+              href={SITE_LINKS.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${SITE_LINKS.instagramHandle}`}
+              title={`Instagram (${SITE_LINKS.instagramHandle})`}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-purple-300 hover:text-purple-600 dark:border-slate-800 dark:bg-[#0D1322] dark:text-slate-300 dark:hover:border-purple-400/50 dark:hover:text-purple-400"
+            >
+              <Instagram className="h-4 w-4" />
+            </a>
+
+            <a
+              href={SITE_LINKS.schoolUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.schoolLinkLabel}
+              title={t.schoolLinkLabel}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-600 dark:border-slate-800 dark:bg-[#0D1322] dark:text-slate-300 dark:hover:border-cyan-400/50 dark:hover:text-cyan-400"
+            >
+              <Globe className="h-4 w-4" />
+            </a>
           </div>
         </div>
 
