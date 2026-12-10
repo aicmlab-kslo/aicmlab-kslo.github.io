@@ -27,6 +27,7 @@ export function Navbar({
     { id: "about", label: t.about },
     { id: "philosophy", label: t.philosophy },
     { id: "projects", label: t.projects, count: projectCount },
+    { id: "achievements", label: t.achievements },
   ];
 
   const themeToggleLabel = isDark
@@ -52,8 +53,8 @@ export function Navbar({
             alt="AICMLAB Logo"
             className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-9"
           />
-          <span className="hidden h-5 w-px bg-slate-200 dark:bg-slate-800 lg:inline-block" />
-          <span className="hidden font-mono text-[11px] font-medium tracking-wider text-slate-500 uppercase dark:text-slate-400 lg:inline-block">
+          <span className="hidden h-5 w-px bg-slate-200 dark:bg-slate-800 xl:inline-block" />
+          <span className="hidden font-mono text-[11px] font-medium tracking-wider text-slate-500 uppercase dark:text-slate-400 xl:inline-block">
             {t.schoolShort}
           </span>
         </button>
@@ -73,7 +74,7 @@ export function Navbar({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-all ${
                   isActive
                     ? "bg-[#0B1220] text-white shadow-xs dark:bg-white dark:text-[#070B14]"
                     : "text-slate-600 hover:text-[#0B1220] dark:text-slate-300 dark:hover:text-white"
@@ -152,7 +153,7 @@ export function Navbar({
         <nav
           role="tablist"
           aria-label="Mobile Site Sections"
-          className="grid grid-cols-4 gap-1 rounded-xl border border-slate-200/80 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-900"
+          className="flex items-center gap-1 overflow-x-auto rounded-xl border border-slate-200/80 bg-slate-50 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-slate-800 dark:bg-slate-900"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -163,13 +164,13 @@ export function Navbar({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectTab(tab.id)}
-                className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex shrink-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                   isActive
                     ? "bg-[#0B1220] text-white shadow-xs dark:bg-white dark:text-[#070B14]"
                     : "text-slate-600 hover:text-[#0B1220] dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
-                <span className="truncate">{tab.label}</span>
+                <span>{tab.label}</span>
                 {tab.count !== undefined && (
                   <span
                     className={`rounded-full px-1 font-mono text-[9px] ${

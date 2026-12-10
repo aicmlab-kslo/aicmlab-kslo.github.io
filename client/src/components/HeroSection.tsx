@@ -1,18 +1,13 @@
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
-import type { ProjectItem, SiteContent, TabId } from "@/data/content";
+import { ArrowRight } from "lucide-react";
+import type { SiteContent, TabId } from "@/data/content";
 
 interface HeroSectionProps {
   t: SiteContent["hero"];
-  liveProjects: ProjectItem[];
   onSelectTab: (tab: TabId) => void;
 }
 
-export function HeroSection({
-  t,
-  liveProjects = [],
-  onSelectTab,
-}: HeroSectionProps) {
+export function HeroSection({ t, onSelectTab }: HeroSectionProps) {
   return (
     <section
       id="top"
@@ -54,10 +49,7 @@ export function HeroSection({
               <p className="font-mono text-xs font-semibold tracking-[0.18em] text-blue-700 uppercase dark:text-cyan-400 sm:text-sm">
                 {t.clubNamePrimary}
               </p>
-              <h1
-                className="mt-3 text-4xl font-bold tracking-tight text-[#0B1220] dark:text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.06]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
+              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0B1220] dark:text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.06]">
                 <span className="block">{t.sloganLine1}</span>
                 <span className="block">
                   {t.sloganLine2Prefix}
@@ -109,20 +101,14 @@ export function HeroSection({
             className="hidden lg:col-span-3 lg:block"
           >
             <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-xs dark:border-slate-800 dark:bg-[#0D1322]/90">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
-                <span className="font-mono text-[11px] font-medium text-slate-400 dark:text-slate-500">
-                  STUDIO // IDENTITY
-                </span>
-                <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
-              </div>
-              <div className="my-5 flex items-center justify-center rounded-xl bg-slate-50/80 p-4 dark:bg-slate-900/90">
+              <div className="flex items-center justify-center rounded-xl bg-slate-50/80 p-5 dark:bg-slate-900/90">
                 <img
                   src="/images/aicmlab-logo.webp"
                   alt="AICMLAB Official Emblem"
                   className="h-14 w-auto object-contain"
                 />
               </div>
-              <p className="text-xs font-semibold text-[#0B1220] dark:text-white">
+              <p className="mt-4 text-xs font-semibold text-[#0B1220] dark:text-white">
                 {t.clubNameSecondary}
               </p>
               <p className="mt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
@@ -137,7 +123,7 @@ export function HeroSection({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.2 }}
-          className="mt-12 grid grid-cols-1 divide-y divide-slate-200/90 overflow-hidden rounded-2xl border border-slate-200/90 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0D1322] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+          className="mt-14 grid grid-cols-1 divide-y divide-slate-200/90 overflow-hidden rounded-2xl border border-slate-200/90 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0D1322] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
         >
           {t.metrics.map((metric, idx) => (
             <div
@@ -152,10 +138,7 @@ export function HeroSection({
                   : ""
               }`}
             >
-              <div
-                className="text-xl font-bold tracking-tight text-[#0B1220] dark:text-white sm:text-2xl"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
+              <div className="font-sans text-xl font-bold tracking-tight text-[#0B1220] tabular-nums dark:text-white sm:text-2xl">
                 {metric.value}
               </div>
               <div className="mt-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
@@ -166,74 +149,6 @@ export function HeroSection({
               </div>
             </div>
           ))}
-        </motion.div>
-
-        {/* Live Systems Quick Launch Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.25 }}
-          className="mt-14"
-        >
-          <div className="flex flex-col justify-between gap-3 border-b border-slate-200/90 pb-4 dark:border-slate-800 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="text-lg font-bold tracking-tight text-[#0B1220] dark:text-white">
-                {t.featuredTitle}
-              </h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                {t.featuredSubtitle}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onSelectTab("projects")}
-              className="group inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-blue-700 transition-colors hover:text-blue-800 dark:text-cyan-400 dark:hover:text-cyan-300"
-            >
-              <span>{t.viewAllProjects}</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </button>
-          </div>
-
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {liveProjects.map((project) => (
-              <a
-                key={project.id}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm dark:border-slate-800 dark:bg-[#0D1322] dark:hover:border-cyan-500/40"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-medium text-slate-400 dark:text-slate-500">
-                      {project.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      LIVE
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 text-base font-bold tracking-tight text-[#0B1220] transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-cyan-300">
-                    {project.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                    {project.subtitle}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 dark:border-slate-800/80">
-                  <span className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">
-                    {project.developerName}
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-[#0B1220] transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-cyan-300">
-                    <span>{t.launchShort}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>

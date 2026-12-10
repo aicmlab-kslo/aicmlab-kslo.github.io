@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AboutSection } from "@/components/AboutSection";
+import { AchievementsSection } from "@/components/AchievementsSection";
 import { FooterSection } from "@/components/FooterSection";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
@@ -9,7 +10,13 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { CONTENT, type Lang, type TabId } from "@/data/content";
 
 const LANG_STORAGE_KEY = "aicmlab-lang";
-const VALID_TABS: TabId[] = ["home", "about", "philosophy", "projects"];
+const VALID_TABS: TabId[] = [
+  "home",
+  "about",
+  "philosophy",
+  "projects",
+  "achievements",
+];
 
 function getInitialTab(): TabId {
   if (typeof window === "undefined") return "home";
@@ -52,7 +59,6 @@ export default function Home() {
   };
 
   const t = CONTENT[lang];
-  const liveProjects = t.projects.items.filter((p) => p.status === "live");
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#0B1220] transition-colors duration-200 dark:bg-[#070B14] dark:text-slate-100">
@@ -75,17 +81,16 @@ export default function Home() {
             transition={{ duration: 0.2 }}
           >
             {activeTab === "home" && (
-              <HeroSection
-                t={t.hero}
-                liveProjects={liveProjects}
-                onSelectTab={handleSelectTab}
-              />
+              <HeroSection t={t.hero} onSelectTab={handleSelectTab} />
             )}
-            {activeTab === "about" && <AboutSection t={t.about} />}
+            {activeTab === "about" && <AboutSection t={t.about} lang={lang} />}
             {activeTab === "philosophy" && (
               <PhilosophySection t={t.philosophy} />
             )}
             {activeTab === "projects" && <ProjectsSection t={t.projects} />}
+            {activeTab === "achievements" && (
+              <AchievementsSection t={t.about} lang={lang} />
+            )}
           </motion.div>
         </AnimatePresence>
       </main>

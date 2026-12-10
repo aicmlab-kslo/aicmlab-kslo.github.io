@@ -1,5 +1,5 @@
 export type Lang = "zh" | "en";
-export type TabId = "home" | "about" | "philosophy" | "projects";
+export type TabId = "home" | "about" | "philosophy" | "projects" | "achievements";
 
 export interface OperatingPillar {
   index: string;
@@ -91,6 +91,7 @@ export interface SiteContent {
     about: string;
     philosophy: string;
     projects: string;
+    achievements: string;
     contact: string;
     schoolShort: string;
   };
@@ -208,6 +209,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       about: "學會介紹",
       philosophy: "學會理念",
       projects: "項目展示",
+      achievements: "榮譽與報導",
       contact: "聯絡我們",
       schoolShort: "HKMA K. S. Lo College",
     },
@@ -720,6 +722,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       about: "About",
       philosophy: "Philosophy",
       projects: "Projects",
+      achievements: "Honors & Press",
       contact: "Contact",
       schoolShort: "HKMA K. S. Lo College",
     },

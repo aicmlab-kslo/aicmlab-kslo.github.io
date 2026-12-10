@@ -1,100 +1,38 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Award,
   Building2,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
   Compass,
   Layers,
-  Mic,
-  Newspaper,
-  PlayCircle,
-  Presentation,
   Rocket,
-  Trophy,
   Users,
 } from "lucide-react";
-import { SITE_LINKS, type HeritageAward, type SiteContent } from "@/data/content";
+import { SITE_LINKS, type Lang, type SiteContent } from "@/data/content";
 
 interface AboutSectionProps {
   t: SiteContent["about"];
+  lang: Lang;
 }
 
 const PILLAR_ICONS = [Compass, Users, Rocket, Layers];
 
-function renderAwardBadgeIcon(kind?: HeritageAward["kind"]) {
-  switch (kind) {
-    case "trophy":
-      return <Trophy className="h-3.5 w-3.5 text-amber-400" />;
-    case "award":
-      return <Award className="h-3.5 w-3.5 text-cyan-300" />;
-    case "seminar":
-      return <Mic className="h-3.5 w-3.5 text-violet-300" />;
-    default:
-      return <Presentation className="h-3.5 w-3.5 text-emerald-300" />;
-  }
-}
-
-export function AboutSection({ t }: AboutSectionProps) {
-  const awards = t.heritageAwards ?? [];
-  const media = t.mediaCoverage ?? [];
+export function AboutSection({ t, lang }: AboutSectionProps) {
   const cohorts = t.rosterCohorts ?? [];
   const [selectedCohortIdx, setSelectedCohortIdx] = useState(0);
   const activeCohort = cohorts[selectedCohortIdx] ?? cohorts[0];
 
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(awards.length > 1);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [expandedPillars, setExpandedPillars] = useState<
+    Record<string, boolean>
+  >({});
 
-  const syncCarouselState = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-    setCanPrev(el.scrollLeft > 8);
-    setCanNext(el.scrollLeft < maxScroll - 8);
-
-    const firstCard = el.firstElementChild as HTMLElement | null;
-    if (firstCard) {
-      const cardStep = firstCard.offsetWidth + 24; // gap-6 = 24px
-      const idx = Math.min(
-        awards.length - 1,
-        Math.max(0, Math.round(el.scrollLeft / cardStep))
-      );
-      setActiveIndex(idx);
-    }
-  }, [awards.length]);
-
-  useEffect(() => {
-    syncCarouselState();
-    window.addEventListener("resize", syncCarouselState);
-    return () => window.removeEventListener("resize", syncCarouselState);
-  }, [syncCarouselState]);
-
-  const scrollCarousel = (direction: "prev" | "next") => {
-    const el = trackRef.current;
-    if (!el) return;
-    const firstCard = el.firstElementChild as HTMLElement | null;
-    const step = firstCard ? firstCard.offsetWidth + 24 : 360;
-    el.scrollBy({
-      left: direction === "next" ? step : -step,
-      behavior: "smooth",
-    });
-  };
-
-  const scrollToCard = (idx: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const target = el.children[idx] as HTMLElement | undefined;
-    if (target) {
-      el.scrollTo({
-        left: target.offsetLeft,
-        behavior: "smooth",
-      });
-    }
+  const togglePillar = (pillarIndex: string) => {
+    setExpandedPillars((prev) => ({
+      ...prev,
+      [pillarIndex]: !prev[pillarIndex],
+    }));
   };
 
   return (
@@ -227,47 +165,88 @@ export function AboutSection({ t }: AboutSectionProps) {
                 {t.pillarsTitle}
               </h2>
             </div>
+            <p className="font-mono text-xs text-slate-400 dark:text-slate-500">
+              {lang === "zh" ? "點擊卡片展開說明" : "Click any card to view details"}
+            </p>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {t.pillars.map((pillar, index) => {
               const Icon = PILLAR_ICONS[index % PILLAR_ICONS.length];
+              const isOpen = !!expandedPillars[pillar.index];
               return (
-                <motion.div
+                <button
                   key={pillar.index}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.35, delay: index * 0.05 }}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/40 p-7 transition-all duration-200 hover:border-blue-300/90 hover:bg-white hover:shadow-sm dark:border-slate-800 dark:bg-[#0D1322]/85 dark:hover:border-cyan-500/40 dark:hover:bg-[#0D1322]"
+                  type="button"
+                  onClick={() => togglePillar(pillar.index)}
+                  aria-expanded={isOpen}
+                  className={`group flex flex-col rounded-2xl border p-5 text-left transition-all duration-200 focus:outline-none ${
+                    isOpen
+                      ? "border-blue-300 bg-white shadow-sm dark:border-cyan-500/50 dark:bg-[#0D1322]"
+                      : "border-slate-200/90 bg-slate-50/50 hover:border-blue-300/80 hover:bg-white hover:shadow-xs dark:border-slate-800 dark:bg-[#0D1322]/75 dark:hover:border-cyan-500/40 dark:hover:bg-[#0D1322]"
+                  }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors group-hover:border-blue-200 group-hover:bg-blue-50/70 group-hover:text-blue-700 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-300 dark:group-hover:border-cyan-500/40 dark:group-hover:bg-cyan-500/10 dark:group-hover:text-cyan-300">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <span className="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-500 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-400">
-                        {pillar.tag}
-                      </span>
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+                        isOpen
+                          ? "border-blue-200 bg-blue-50 text-blue-700 dark:border-cyan-500/40 dark:bg-cyan-500/15 dark:text-cyan-300"
+                          : "border-slate-200 bg-white text-slate-700 group-hover:border-blue-200 group-hover:bg-blue-50/70 group-hover:text-blue-700 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-300 dark:group-hover:border-cyan-500/40 dark:group-hover:bg-cyan-500/10 dark:group-hover:text-cyan-300"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
                     </div>
+                    <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[10px] font-medium text-slate-500 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-400">
+                      {pillar.tag}
+                    </span>
+                  </div>
 
-                    <div className="mt-6">
-                      <span className="font-mono text-xs font-semibold text-blue-600 dark:text-cyan-400">
-                        {pillar.index}
-                      </span>
-                      <h3 className="mt-1.5 text-xl font-bold tracking-tight text-[#0B1220] dark:text-white">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-1 font-mono text-xs text-slate-400 dark:text-slate-500">
-                        {pillar.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-[15px]">
-                      {pillar.description}
+                  <div className="mt-4 w-full">
+                    <span className="font-mono text-[11px] font-semibold text-blue-600 dark:text-cyan-400">
+                      {pillar.index}
+                    </span>
+                    <h3 className="mt-1 text-base font-bold leading-snug tracking-tight text-[#0B1220] dark:text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1 font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                      {pillar.subtitle}
                     </p>
                   </div>
-                </motion.div>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="desc"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: "easeOut" }}
+                        className="w-full overflow-hidden"
+                      >
+                        <p className="mt-3.5 border-t border-slate-200/80 pt-3.5 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                          {pillar.description}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <div className="mt-4 flex w-full items-center justify-between border-t border-slate-200/70 pt-3 text-[11px] font-medium text-slate-400 transition-colors group-hover:text-blue-700 dark:border-slate-800/80 dark:text-slate-500 dark:group-hover:text-cyan-300">
+                    <span>
+                      {isOpen
+                        ? lang === "zh"
+                          ? "收合說明"
+                          : "Hide details"
+                        : lang === "zh"
+                          ? "查看說明"
+                          : "View details"}
+                    </span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </div>
+                </button>
               );
             })}
           </div>
@@ -420,173 +399,6 @@ export function AboutSection({ t }: AboutSectionProps) {
         )}
 
         {/* Block 3: Predecessor Club Achievements — Single-Row Horizontal Carousel */}
-        {awards.length > 0 && (
-          <div className="border-t border-slate-200/80 pt-14 dark:border-slate-800">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-              <div>
-                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-blue-700 uppercase dark:text-cyan-400">
-                  {t.heritageAwardsEyebrow}
-                </p>
-                <h2
-                  className="mt-2.5 text-2xl font-bold tracking-tight text-[#0B1220] dark:text-white sm:text-3xl"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {t.heritageAwardsTitle}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-                  {t.heritageAwardsSubtitle}
-                </p>
-              </div>
-
-              {/* Arrow Controls */}
-              <div className="flex shrink-0 items-center gap-2.5 self-end sm:self-auto">
-                <span className="mr-1 font-mono text-xs font-medium text-slate-400 dark:text-slate-500">
-                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(awards.length).padStart(2, "0")}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => scrollCarousel("prev")}
-                  disabled={!canPrev}
-                  aria-label="Previous item"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1220] shadow-xs transition-all hover:border-blue-400 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-35 dark:border-slate-700 dark:bg-[#0D1322] dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-300"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollCarousel("next")}
-                  disabled={!canNext}
-                  aria-label="Next item"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1220] shadow-xs transition-all hover:border-blue-400 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-35 dark:border-slate-700 dark:bg-[#0D1322] dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-300"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Single-Row Scrollable Track */}
-            <div className="relative mt-8">
-              <div
-                ref={trackRef}
-                onScroll={syncCarouselState}
-                className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {awards.map((award) => (
-                  <article
-                    key={award.title}
-                    className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-250 hover:border-blue-300/90 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1322] dark:hover:border-cyan-500/40 sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
-                  >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-900">
-                      <img
-                        src={award.image}
-                        alt={award.imageAlt}
-                        loading="lazy"
-                        className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${award.imagePosition ?? "object-center"}`}
-                      />
-                      <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#0B1220]/85 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
-                        {renderAwardBadgeIcon(award.kind)}
-                        <span>{award.badge}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-1 flex-col p-5 sm:p-6">
-                      <span className="font-mono text-xs font-semibold text-blue-700 dark:text-cyan-400">
-                        {award.year}
-                      </span>
-                      <h3 className="mt-1.5 text-base font-bold leading-snug tracking-tight text-[#0B1220] dark:text-white">
-                        {award.title}
-                      </h3>
-                      <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
-                        {award.caption}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              {/* Clickable Indicator Dots */}
-              <div className="mt-5 flex items-center justify-center gap-2">
-                {awards.map((award, idx) => {
-                  const isActive = idx === activeIndex;
-                  return (
-                    <button
-                      key={award.title}
-                      type="button"
-                      onClick={() => scrollToCard(idx)}
-                      aria-label={`Go to slide ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all duration-200 ${
-                        isActive
-                          ? "w-6 bg-blue-600 dark:bg-cyan-400"
-                          : "w-2 bg-slate-300 hover:bg-slate-400 dark:bg-slate-700 dark:hover:bg-slate-600"
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Block 4: Press & Media Coverage */}
-        {media.length > 0 && (
-          <div className="border-t border-slate-200/80 pt-14 dark:border-slate-800">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="text-xl font-bold tracking-tight text-[#0B1220] dark:text-white sm:text-2xl">
-                  {t.mediaTitle}
-                </h2>
-                <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-                  {t.mediaSubtitle}
-                </p>
-              </div>
-              <span className="font-mono text-xs text-slate-400 dark:text-slate-500">
-                PRESS &amp; INTERVIEWS
-              </span>
-            </div>
-
-            <div className="mt-7 grid gap-5 md:grid-cols-3">
-              {media.map((item) => (
-                <a
-                  key={item.url}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/50 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:shadow-sm dark:border-slate-800 dark:bg-[#0D1322]/80 dark:hover:border-cyan-500/40 dark:hover:bg-[#0D1322]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 dark:text-cyan-400">
-                        {item.type === "video" ? (
-                          <PlayCircle className="h-3.5 w-3.5 shrink-0" />
-                        ) : (
-                          <Newspaper className="h-3.5 w-3.5 shrink-0" />
-                        )}
-                        <span className="truncate">{item.outlet}</span>
-                      </span>
-                      <span className="shrink-0 font-mono text-[11px] text-slate-400 dark:text-slate-500">
-                        {item.date}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3.5 text-base font-bold leading-snug text-[#0B1220] transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-cyan-300">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                      {item.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 inline-flex items-center gap-1 border-t border-slate-200/70 pt-3.5 font-mono text-xs font-semibold text-[#0B1220] transition-colors group-hover:text-blue-700 dark:border-slate-800 dark:text-white dark:group-hover:text-cyan-300">
-                    <span>{item.cta}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

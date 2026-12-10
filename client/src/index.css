@@ -28,7 +28,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
