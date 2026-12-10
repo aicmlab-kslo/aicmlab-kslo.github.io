@@ -12,7 +12,7 @@ interface FooterSectionProps {
   onSelectTab: (tab: TabId) => void;
 }
 
-export function FooterSection({ t, onSelectTab }: FooterSectionProps) {
+export function FooterSection({ t }: FooterSectionProps) {
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -24,33 +24,19 @@ export function FooterSection({ t, onSelectTab }: FooterSectionProps) {
     >
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-7 lg:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          {/* Compact Brand Block (No Description) */}
-          <div className="flex items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => onSelectTab("home")}
-              className="shrink-0 focus:outline-none"
-              aria-label="AICMLAB Home"
-            >
-              <img
-                src="/images/aicmlab-logo.webp"
-                alt="AICMLAB Logo"
-                className="h-8 w-auto object-contain"
-              />
-            </button>
-            <div className="min-w-0">
-              <p className="font-mono text-xs font-semibold tracking-wider text-[#0B1220] uppercase dark:text-white">
-                AI CODING MAKERS LAB · AI 編程創科學會
-              </p>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                <span className="text-slate-500 dark:text-slate-400">
-                  {t.schoolFull}
-                </span>
-                <span className="text-slate-300 dark:text-slate-700">·</span>
-                <span className="font-mono font-medium text-blue-700 dark:text-cyan-400">
-                  Code your Vibe, Make your Product.
-                </span>
-              </div>
+          {/* Minimal Text-Only Brand Line (No Logo) */}
+          <div className="min-w-0">
+            <p className="font-mono text-xs font-semibold tracking-wider text-[#0B1220] uppercase dark:text-white">
+              AI CODING MAKERS LAB · AI 編程創科學會
+            </p>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+              <span className="text-slate-500 dark:text-slate-400">
+                {t.schoolFull}
+              </span>
+              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span className="font-mono font-medium text-blue-700 dark:text-cyan-400">
+                Code your Vibe, Make your Product.
+              </span>
             </div>
           </div>
 
