@@ -209,7 +209,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       about: "學會介紹",
       philosophy: "學會理念",
       projects: "項目展示",
-      achievements: "榮譽與報導",
+      achievements: "成就與報導",
       contact: "聯絡我們",
       schoolShort: "HKMA K. S. Lo College",
     },
@@ -399,10 +399,10 @@ export const CONTENT: Record<Lang, SiteContent> = {
           ],
         },
       ],
-      heritageAwardsEyebrow: "HERITAGE // ARTEMIS SPORTS TECH CLUB",
-      heritageAwardsTitle: "前身學會榮譽與實戰紀錄",
+      heritageAwardsEyebrow: "04 / ACHIEVEMENTS",
+      heritageAwardsTitle: "學會成就與實戰紀錄",
       heritageAwardsSubtitle:
-        "在 2026 年轉型為 AICMLAB 之前，前身團隊（Artemis 運動科技學會）已於學界與大灣區創客舞台屢獲肯定，為今天的初創文化奠下實作根基。",
+        "由 Artemis 運動科技學會起步並延續至今的 AICMLAB，團隊一直活躍於學界賽事、大灣區及海外創客展覽與教育博覽，以實作成果累積口碑。",
       heritageAwards: [
         {
           year: "2024",
@@ -722,7 +722,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       about: "About",
       philosophy: "Philosophy",
       projects: "Projects",
-      achievements: "Honors & Press",
+      achievements: "Achievements",
       contact: "Contact",
       schoolShort: "HKMA K. S. Lo College",
     },
@@ -939,10 +939,10 @@ export const CONTENT: Record<Lang, SiteContent> = {
           ],
         },
       ],
-      heritageAwardsEyebrow: "HERITAGE // ARTEMIS SPORTS TECH CLUB",
-      heritageAwardsTitle: "Predecessor Club Honors & Track Record",
+      heritageAwardsEyebrow: "04 / ACHIEVEMENTS",
+      heritageAwardsTitle: "Achievements & Track Record",
       heritageAwardsSubtitle:
-        "Before evolving into AICMLAB in 2026, our founding team (Artemis Sports Tech Club) earned recognition across Hong Kong inter-school competitions and Greater Bay Area maker showcases.",
+        "From our roots as Artemis Sports Tech Club through today's AICMLAB, our team has earned recognition across inter-school competitions, international maker fairs, and education expos.",
       heritageAwards: [
         {
           year: "2024",
