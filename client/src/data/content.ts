@@ -79,6 +79,13 @@ export interface ProjectItem {
   stats?: { value: string; label: string }[];
   developerName: string;
   developerRoles: string[];
+  partner?: {
+    badge: string;
+    label: string;
+    name: string;
+    logo: string;
+    note: string;
+  };
   url?: string;
   urlDisplay?: string;
   ctaLabel: string;
@@ -640,6 +647,13 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "AI Coding Makers LAB 副主席",
             "選修物理及 ICT",
           ],
+          partner: {
+            badge: "× Science Club 聯動",
+            label: "跨學會聯動",
+            name: "HKMA K. S. Lo College Science Club（科學學會）",
+            logo: "/images/science-club-logo.webp",
+            note: "與本校科學學會（Science Club）跨學會聯動合作，結合物理學科知識與互動 3D 模擬技術，推動校園科學學習與推廣。",
+          },
           url: SITE_LINKS.phyverseUrl,
           urlDisplay: "phyverse-gvdvrhan.manus.space",
           ctaLabel: "開啟 PhyVerse 平台",
@@ -1190,6 +1204,13 @@ export const CONTENT: Record<Lang, SiteContent> = {
             "Vice-Chair, AI Coding Makers LAB",
             "Physics & ICT Elective Student",
           ],
+          partner: {
+            badge: "× Science Club Collab",
+            label: "Joint Club Collaboration",
+            name: "HKMA K. S. Lo College Science Club",
+            logo: "/images/science-club-logo.webp",
+            note: "Joint collaboration with the HKMA K. S. Lo College Science Club, uniting physics pedagogy with interactive 3D simulation for campus science outreach.",
+          },
           url: SITE_LINKS.phyverseUrl,
           urlDisplay: "phyverse-gvdvrhan.manus.space",
           ctaLabel: "Launch PhyVerse Platform",

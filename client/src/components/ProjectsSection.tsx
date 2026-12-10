@@ -270,6 +270,17 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
                             {project.statusLabel}
                           </span>
                         )}
+
+                        {project.partner && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 py-0.5 pr-2.5 pl-1 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200/90 dark:bg-indigo-500/15 dark:text-indigo-200 dark:ring-indigo-400/30">
+                            <img
+                              src={project.partner.logo}
+                              alt={project.partner.name}
+                              className="h-4 w-4 rounded-full object-cover"
+                            />
+                            <span>{project.partner.badge}</span>
+                          </span>
+                        )}
                       </div>
 
                       <h2
@@ -427,6 +438,30 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
                                   </div>
                                 </div>
                               </div>
+
+                              {/* Joint Club Collaboration Card (e.g. Science Club) */}
+                              {project.partner && (
+                                <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/45 p-4 dark:border-indigo-500/30 dark:bg-indigo-950/25">
+                                  <div className="flex items-start gap-3.5">
+                                    <img
+                                      src={project.partner.logo}
+                                      alt={project.partner.name}
+                                      className="h-12 w-12 shrink-0 rounded-full object-cover shadow-xs ring-2 ring-white dark:ring-slate-800"
+                                    />
+                                    <div className="min-w-0">
+                                      <div className="font-mono text-[10px] font-semibold tracking-wider text-indigo-700 uppercase dark:text-indigo-300">
+                                        {project.partner.label}
+                                      </div>
+                                      <div className="mt-0.5 text-sm font-bold text-[#0B1220] dark:text-white">
+                                        {project.partner.name}
+                                      </div>
+                                      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                        {project.partner.note}
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
                             </div>
 
                             {/* Launch CTA or Building Notice */}
