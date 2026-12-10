@@ -9,12 +9,11 @@ import {
   ExternalLink,
   FileSearch,
   Heart,
-  Mail,
   Sparkles,
   Target,
   UserCheck,
 } from "lucide-react";
-import { SITE_LINKS, type ProjectItem, type SiteContent } from "@/data/content";
+import type { ProjectItem, SiteContent } from "@/data/content";
 
 interface ProjectsSectionProps {
   t: SiteContent["projects"];
@@ -475,32 +474,6 @@ export function ProjectsSection({ t }: ProjectsSectionProps) {
               </motion.article>
             );
           })}
-        </div>
-
-        {/* Reserved Cohort Pipeline Banner */}
-        <div className="mt-12 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-6 dark:border-slate-700/80 dark:bg-[#0D1322]/70 sm:p-7">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-cyan-400">
-                <Clock className="h-3 w-3" />
-                {t.reservedBadge}
-              </span>
-              <h3 className="mt-2.5 text-base font-bold text-[#0B1220] dark:text-white">
-                {t.reservedTitle}
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {t.reservedDescription}
-              </p>
-            </div>
-
-            <a
-              href={`mailto:${SITE_LINKS.email}`}
-              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#0B1220] transition-colors hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-300"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              <span>{t.inquireCta}</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>
