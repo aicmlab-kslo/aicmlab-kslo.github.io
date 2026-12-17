@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <meta name="description" content="FamNook — 一個給家人慢慢靠近的溫柔小遊戲。">
+  <title>FamNook — 慢慢靠近</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="phone-shell" id="phoneShell">
+    <header class="hud" id="hud">
+      <div class="hud-people" id="hudPeople"></div>
+      <div class="hud-mood" id="hudMood"></div>
+      <div class="hud-wallet">
+        <span class="coin-dot">●</span>
+        <b id="hudCoins">0</b>
+        <button class="plus-btn" type="button" data-action="go-shop" aria-label="去商城賺金幣">+</button>
+      </div>
+    </header>
+
+    <main class="screens" id="screens">
+      <section class="screen active" data-screen="home" id="screen-home">
+        <div class="home-top">
+          <div>
+            <p class="eyebrow">YOUR LITTLE HOME</p>
+            <h1>客廳</h1>
+          </div>
+          <button class="round-btn" type="button" data-action="open-more" aria-label="更多功能">⋯</button>
+        </div>
+
+        <div class="room" id="room">
+          <div class="room-window">
+            <div class="window-sky"></div>
+            <div class="window-cloud cloud-a"></div>
+            <div class="window-cloud cloud-b"></div>
+            <div class="window-hill"></div>
+            <div class="window-frame"></div>
+          </div>
+          <div class="room-shelf">
+            <span class="shelf-book b1"></span>
+            <span class="shelf-book b2"></span>
+            <span class="shelf-book b3"></span>
+            <span class="shelf-plant">✦</span>
+          </div>
+          <div class="room-plant" id="roomPlant" aria-hidden="true">
+            <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span>
+            <span class="pot"></span>
+          </div>
+          <div class="room-rug" id="roomRug" aria-hidden="true"></div>
+          <div class="room-sofa" aria-hidden="true">
+            <span class="sofa-back"></span><span class="sofa-seat"></span>
+            <span class="sofa-arm left"></span><span class="sofa-arm right"></span>
+          </div>
+
+          <div class="room-person user-person" id="roomUser" aria-hidden="true"></div>
+          <div class="room-person partner-person" id="roomPartner" aria-hidden="true"></div>
+
+          <div class="pet-wrap" id="petWrap" data-action="open-pet" role="button" tabindex="0" aria-label="查看寵物">
+            <div class="pet-shadow"></div>
+            <div class="pet-svg" id="petSvg"></div>
+          </div>
+
+          <button class="poop" id="poop" type="button" data-action="clean" aria-label="清理大便">💩</button>
+          <button class="coffin" id="coffin" type="button" data-action="open-memories" aria-label="寵物回憶牆">⚰️</button>
+
+          <div class="bubble partner-bubble" id="partnerBubble"></div>
+          <div class="bubble pet-bubble" id="petBubble"></div>
+
+          <button class="food-chip" id="foodChip" type="button" draggable="true" data-action="feed" aria-label="餵寵物">
+            <span class="food-icon">🥣</span>
+            <span>飼料</span>
+            <b id="foodCount">0</b>
+          </button>
+        </div>
+
+        <div class="home-cards">
+          <div id="moodCard"></div>
+          <div class="mini-row" id="miniStats"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="blindbox" id="screen-blindbox">
+        <div class="screen-head">
+          <p class="eyebrow">ICE-BREAKER</p>
+          <h1>破冰盲盒</h1>
+          <p class="soft-note">先答自己的，才看到對方的。</p>
+        </div>
+        <div id="blindboxBody"></div>
+      </section>
+
+      <section class="screen" data-screen="tasks" id="screen-tasks">
+        <div class="screen-head">
+          <p class="eyebrow">LITTLE QUESTS</p>
+          <h1>今日任務</h1>
+          <p class="soft-note">不用說很多，一起做一件小事就好。</p>
+        </div>
+        <div id="taskProgress"></div>
+        <div id="taskList"></div>
+      </section>
+
+      <section class="screen" data-screen="shop" id="screen-shop">
+        <div class="screen-head shop-head">
+          <div>
+            <p class="eyebrow">TINY SHOP</p>
+            <h1>商城</h1>
+          </div>
+          <div class="wallet-big"><span class="coin-dot">●</span><b id="shopCoins">0</b></div>
+        </div>
+        <div id="shopList"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="主要導航">
+      <button type="button" class="tab active" data-screen="home">
+        <span class="tab-icon">🏠</span><span>客廳</span>
+      </button>
+      <button type="button" class="tab" data-screen="blindbox">
+        <span class="tab-icon">🎁</span><span>盲盒</span>
+      </button>
+      <button type="button" class="tab" data-screen="tasks">
+        <span class="tab-icon">📋</span><span>任務</span>
+      </button>
+      <button type="button" class="tab" data-screen="shop">
+        <span class="tab-icon">🛒</span><span>商城</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="overlay onboarding" id="onboarding" aria-hidden="true">
+    <div class="onboard-card">
+      <div class="logo-lockup">
+        <div class="logo-mark" id="onboardLogo"></div>
+        <div>
+          <p class="eyebrow">A SOFT PLACE FOR FAMILY</p>
+          <h1>FamNook</h1>
+        </div>
+      </div>
+      <p class="onboard-lead">一個給家人慢慢靠近的小角落。<br>不用急，也不用說得很完美。</p>
+
+      <label class="field-label" for="onboardName">你叫咩名？</label>
+      <input class="text-input" id="onboardName" maxlength="12" autocomplete="nickname" placeholder="例如：Chloe">
+
+      <label class="field-label" for="onboardPartner">對方點稱呼？</label>
+      <input class="text-input" id="onboardPartner" maxlength="12" autocomplete="off" placeholder="例如：媽咪">
+
+      <p class="field-label">你係？</p>
+      <div class="role-row" id="roleRow">
+        <button type="button" class="choice-chip active" data-role="child">子女</button>
+        <button type="button" class="choice-chip" data-role="parent">父母</button>
+      </div>
+
+      <p class="field-label">選一隻代表你嘅小動物</p>
+      <div class="animal-grid" id="animalGrid"></div>
+
+      <p class="field-label">揀一隻顏色</p>
+      <div class="palette-row" id="paletteRow"></div>
+
+      <button class="primary-btn" id="startBtn" type="button">開始我哋嘅家</button>
+      <p class="tiny-note">所有紀錄只會保存在你這部裝置，不會上傳。</p>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="更多資訊">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">更多</h2>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="關閉">×</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
