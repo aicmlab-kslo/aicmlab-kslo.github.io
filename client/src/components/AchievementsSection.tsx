@@ -198,12 +198,40 @@ export function AchievementsSection({ t, lang }: AchievementsSectionProps) {
                     className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-250 hover:border-blue-300/90 hover:shadow-md dark:border-slate-800 dark:bg-[#0D1322] dark:hover:border-cyan-500/40 sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-900">
-                      <img
-                        src={award.image}
-                        alt={award.imageAlt}
-                        loading="lazy"
-                        className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${award.imagePosition ?? "object-center"}`}
-                      />
+                      {award.gallery && award.gallery.length > 1 ? (
+                        <div className="flex h-full w-full gap-1">
+                          <div className="relative h-full flex-[1.7] overflow-hidden">
+                            <img
+                              src={award.gallery[0].src}
+                              alt={award.gallery[0].alt}
+                              loading="lazy"
+                              className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${award.gallery[0].position ?? "object-center"}`}
+                            />
+                          </div>
+                          <div className="flex h-full flex-1 flex-col gap-1">
+                            {award.gallery.slice(1, 3).map((photo) => (
+                              <div
+                                key={photo.src}
+                                className="relative min-h-0 flex-1 overflow-hidden"
+                              >
+                                <img
+                                  src={photo.src}
+                                  alt={photo.alt}
+                                  loading="lazy"
+                                  className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05] ${photo.position ?? "object-center"}`}
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <img
+                          src={award.image}
+                          alt={award.imageAlt}
+                          loading="lazy"
+                          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${award.imagePosition ?? "object-center"}`}
+                        />
+                      )}
                       <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#0B1220]/85 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
                         {renderAwardBadgeIcon(award.kind)}
                         <span>{award.badge}</span>

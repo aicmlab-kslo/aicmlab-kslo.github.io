@@ -26,6 +26,7 @@ export interface HeritageAward {
   imageAlt: string;
   kind?: "trophy" | "award" | "seminar" | "exhibition";
   imagePosition?: string;
+  gallery?: { src: string; alt: string; position?: string }[];
 }
 
 export interface MediaCoverage {
@@ -249,8 +250,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           value: "Shenzhen '26",
-          label: "下一站國際舞台",
-          sub: "籌備參與 Maker Faire Shenzhen 2026",
+          label: "已完成國際展出",
+          sub: "Maker Faire Shenzhen 2026 展出學生 AI 作品",
         },
       ],
       featuredTitle: "已上線系統速覽",
@@ -322,12 +323,12 @@ export const CONTENT: Record<Lang, SiteContent> = {
           statusLabel: "已完成",
         },
         {
-          period: "2026 籌備中",
+          period: "2026",
           title: "Maker Faire Shenzhen 2026",
           detail:
-            "集結新一輪「一人一成品」成員項目，準備走出校園參與大型國際創客盛會。",
-          status: "upcoming",
-          statusLabel: "籌備中",
+            "首度以 AICMLAB 名義進軍大灣區國際創客峰會，於 F01 展位展出 RealHit、PhyVerse、Redacted 與 FamNook，以即場射箭互動吸引大批公眾。",
+          status: "completed",
+          statusLabel: "已完成",
         },
       ],
       rosterEyebrow: "TEAM & ALUMNI // 2024 — 2027",
@@ -411,6 +412,30 @@ export const CONTENT: Record<Lang, SiteContent> = {
       heritageAwardsSubtitle:
         "由 Artemis 運動科技學會延續至今，團隊於學界賽事、海內外創客展與教育博覽屢獲肯定。",
       heritageAwards: [
+        {
+          year: "2026",
+          badge: "國際展出 · EXHIBITOR",
+          title: "大灣區國際創客峰會 Maker Faire Shenzhen 2026",
+          caption:
+            "AICMLAB 首度以學會名義進軍國際創客舞台，於 F01 展位展出 RealHit、PhyVerse、Redacted 及 FamNook，並以即場射箭互動體驗吸引大批公眾與創客駐足。",
+          image: "/images/maker-faire-sz-2026-booth.webp",
+          imageAlt: "AICMLAB 團隊於 Maker Faire Shenzhen 2026 F01 展位向公眾示範射箭互動系統",
+          kind: "exhibition",
+          gallery: [
+            {
+              src: "/images/maker-faire-sz-2026-booth.webp",
+              alt: "AICMLAB 團隊於 Maker Faire Shenzhen 2026 F01 展位向公眾示範射箭互動系統",
+            },
+            {
+              src: "/images/maker-faire-sz-2026-group.webp",
+              alt: "AICMLAB 成員於 Maker Faire Shenzhen 2026 F01 展位前合照",
+            },
+            {
+              src: "/images/maker-faire-sz-2026-gate.webp",
+              alt: "AICMLAB 團隊於大灣區國際創客峰會 Maker Faire Shenzhen 2026 會場入口合照",
+            },
+          ],
+        },
         {
           year: "2026",
           badge: "產品發布會 · SHOWCASE",
@@ -779,8 +804,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           value: "Shenzhen '26",
-          label: "Next Stage",
-          sub: "Preparing for Maker Faire Shenzhen 2026",
+          label: "International Showcase",
+          sub: "Student AI products exhibited at Maker Faire Shenzhen 2026",
         },
       ],
       featuredTitle: "Live Systems Snapshot",
@@ -854,12 +879,12 @@ export const CONTENT: Record<Lang, SiteContent> = {
           statusLabel: "Completed",
         },
         {
-          period: "2026 Upcoming",
+          period: "2026",
           title: "Maker Faire Shenzhen 2026",
           detail:
-            "Preparing our 2026 cohort of student products to take our creations beyond campus onto an international maker stage.",
-          status: "upcoming",
-          statusLabel: "Preparing",
+            "Debuted on the international maker stage at Booth F01, presenting RealHit, PhyVerse, Redacted, and FamNook with a live archery demo for the public.",
+          status: "completed",
+          statusLabel: "Completed",
         },
       ],
       rosterEyebrow: "TEAM & ALUMNI // 2024 — 2027",
@@ -968,6 +993,30 @@ export const CONTENT: Record<Lang, SiteContent> = {
       heritageAwardsSubtitle:
         "From Artemis Sports Tech Club to AICMLAB, our team has earned recognition across competitions, maker fairs, and education expos.",
       heritageAwards: [
+        {
+          year: "2026",
+          badge: "INTERNATIONAL EXHIBITOR",
+          title: "Maker Faire Shenzhen 2026 — Greater Bay Area International Maker Summit",
+          caption:
+            "AICMLAB made its international maker-stage debut at Booth F01, showcasing RealHit, PhyVerse, Redacted, and FamNook—with a live archery demo that drew a steady crowd of makers and families.",
+          image: "/images/maker-faire-sz-2026-booth.webp",
+          imageAlt: "AICMLAB team demoing the live archery experience at Maker Faire Shenzhen 2026 Booth F01",
+          kind: "exhibition",
+          gallery: [
+            {
+              src: "/images/maker-faire-sz-2026-booth.webp",
+              alt: "AICMLAB team demoing the live archery experience at Maker Faire Shenzhen 2026 Booth F01",
+            },
+            {
+              src: "/images/maker-faire-sz-2026-group.webp",
+              alt: "AICMLAB members posing in front of Booth F01 at Maker Faire Shenzhen 2026",
+            },
+            {
+              src: "/images/maker-faire-sz-2026-gate.webp",
+              alt: "AICMLAB team at the Maker Faire Shenzhen 2026 entrance",
+            },
+          ],
+        },
         {
           year: "2026",
           badge: "PRODUCT SHOWCASE",
