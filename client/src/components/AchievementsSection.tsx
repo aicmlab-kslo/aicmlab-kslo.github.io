@@ -199,8 +199,8 @@ export function AchievementsSection({ t, lang }: AchievementsSectionProps) {
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-900">
                       {award.gallery && award.gallery.length > 1 ? (
-                        <div className="flex h-full w-full gap-1">
-                          <div className="relative h-full flex-[1.7] overflow-hidden">
+                        <div className="flex h-full w-full flex-col gap-1">
+                          <div className="relative min-h-0 flex-[1.5] overflow-hidden">
                             <img
                               src={award.gallery[0].src}
                               alt={award.gallery[0].alt}
@@ -208,7 +208,7 @@ export function AchievementsSection({ t, lang }: AchievementsSectionProps) {
                               className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${award.gallery[0].position ?? "object-center"}`}
                             />
                           </div>
-                          <div className="flex h-full flex-1 flex-col gap-1">
+                          <div className="flex min-h-0 flex-1 gap-1">
                             {award.gallery.slice(1, 3).map((photo) => (
                               <div
                                 key={photo.src}

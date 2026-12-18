@@ -423,16 +423,19 @@ export const CONTENT: Record<Lang, SiteContent> = {
           kind: "exhibition",
           gallery: [
             {
-              src: "/images/maker-faire-sz-2026-booth.webp",
-              alt: "AICMLAB 團隊於 Maker Faire Shenzhen 2026 F01 展位向公眾示範射箭互動系統",
+              src: "/images/maker-faire-sz-2026-group.webp",
+              alt: "AICMLAB 全體成員於 Maker Faire Shenzhen 2026 F01 展位前合照",
+              position: "object-[center_32%]",
             },
             {
-              src: "/images/maker-faire-sz-2026-group.webp",
-              alt: "AICMLAB 成員於 Maker Faire Shenzhen 2026 F01 展位前合照",
+              src: "/images/maker-faire-sz-2026-booth.webp",
+              alt: "AICMLAB 團隊於 Maker Faire Shenzhen 2026 F01 展位向公眾示範射箭互動系統",
+              position: "object-[46%_center]",
             },
             {
               src: "/images/maker-faire-sz-2026-gate.webp",
               alt: "AICMLAB 團隊於大灣區國際創客峰會 Maker Faire Shenzhen 2026 會場入口合照",
+              position: "object-[72%_center]",
             },
           ],
         },
@@ -1004,16 +1007,19 @@ export const CONTENT: Record<Lang, SiteContent> = {
           kind: "exhibition",
           gallery: [
             {
-              src: "/images/maker-faire-sz-2026-booth.webp",
-              alt: "AICMLAB team demoing the live archery experience at Maker Faire Shenzhen 2026 Booth F01",
-            },
-            {
               src: "/images/maker-faire-sz-2026-group.webp",
               alt: "AICMLAB members posing in front of Booth F01 at Maker Faire Shenzhen 2026",
+              position: "object-[center_32%]",
+            },
+            {
+              src: "/images/maker-faire-sz-2026-booth.webp",
+              alt: "AICMLAB team demoing the live archery experience at Maker Faire Shenzhen 2026 Booth F01",
+              position: "object-[46%_center]",
             },
             {
               src: "/images/maker-faire-sz-2026-gate.webp",
               alt: "AICMLAB team at the Maker Faire Shenzhen 2026 entrance",
+              position: "object-[72%_center]",
             },
           ],
         },
